@@ -2,7 +2,7 @@
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![npm](https://img.shields.io/npm/v/syzygy-ui-rn?label=npm&color=2F6FED)](https://www.npmjs.com/package/syzygy-ui-rn)
-[![Version](https://img.shields.io/badge/version-3.0.0-2F6FED)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.5.0-2F6FED)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/Platform-iOS%20%7C%20Android%20%7C%20Web-lightgrey)](https://reactnative.dev)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/Syzygy-Hub/syzygy-ui-rn/actions/workflows/ci.yml/badge.svg)](https://github.com/Syzygy-Hub/syzygy-ui-rn/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ Production-ready React Native component library with design tokens, Dark Mode, a
 
 ## Role in the Syzygy Ecosystem
 
-`syzygy-ui-rn` is the design system layer. It depends only on `syzygy-foundation-rn` and is independently usable without adopting Core, Services or AI.
+`syzygy-ui-rn` is the design system layer. It has no runtime dependencies and is usable without adopting Foundation, Core, Services or AI.
 
 Full ecosystem architecture: [ecosystem-fragment.md](https://github.com/Syzygy-Hub/.github/blob/main/docs/ecosystem-fragment.md)
 
@@ -26,11 +26,10 @@ Full ecosystem architecture: [ecosystem-fragment.md](https://github.com/Syzygy-H
 - React Native 0.70+
 - React 18+
 - TypeScript 5+
-- syzygy-foundation-rn >= 3.0.0
 
 ## Installation
 ```sh
-npm install syzygy-ui-rn@3.0.0
+npm install syzygy-ui-rn@3.5.0
 ```
 
 ## Theming
@@ -39,27 +38,49 @@ syzygy-ui-rn ships a first-class theming system built on React Context.
 
 ### Setup
 
-Wrap your app with `SyzygyThemeProvider`:
+Wrap your app with `SyzygyThemeProvider`. It follows the system light/dark setting and updates live:
 
 ```tsx
-import { SyzygyThemeProvider, darkTheme } from 'syzygy-ui-rn';
+import { SyzygyThemeProvider } from 'syzygy-ui-rn';
 
 export default function App() {
-  return (
-    <SyzygyThemeProvider theme={darkTheme}>
-      {/* your screens */}
-    </SyzygyThemeProvider>
-  );
+  return <SyzygyThemeProvider>{/* your screens */}</SyzygyThemeProvider>;
 }
 ```
+
+### Your brand colours
+
+Give your own light and dark themes. The app still switches with the system:
+
+```tsx
+import { copyWith, darkTheme, defaultTheme, SyzygyThemeProvider } from 'syzygy-ui-rn';
+
+const brandLight = copyWith(defaultTheme, {
+  colors: { primary: '#0A7D55', onPrimary: '#FFFFFF', focus: '#0A7D55', link: '#0A7D55' },
+});
+const brandDark = copyWith(darkTheme, {
+  colors: { primary: '#5FD3A8', onPrimary: '#04241A', focus: '#5FD3A8', link: '#5FD3A8' },
+});
+
+<SyzygyThemeProvider lightTheme={brandLight} darkTheme={brandDark}>
+  <App />
+</SyzygyThemeProvider>;
+```
+
+Define the themes outside your component so they keep the same identity between renders.
+`primaryMuted` and `primarySubtle` are the tints of the primary colour; override them too if you use them.
+
+A single `theme={...}` prop fixes the theme and wins over `lightTheme` and `darkTheme`.
 
 ### Built-in themes
 
 | Name | Description |
 |------|-------------|
-| `defaultTheme` | Light theme — default when no provider is present |
-| `darkTheme` | Dark surfaces with adjusted color palette |
-| `highContrastTheme` | Maximum contrast for accessibility; sharp radii |
+| `defaultTheme` | Light theme |
+| `darkTheme` | Dark theme |
+| `highContrastTheme` | Higher contrast for accessibility; sharp radii |
+
+Their colours are generated from the shared Syzygy token file.
 
 ### Runtime theme switching
 
@@ -110,35 +131,28 @@ function MyComponent() {
 }
 ```
 
-The hook returns `{ theme: SyzygyTheme; setTheme: (t: SyzygyTheme) => void }`.
+The hook returns `{ theme: SyzygyTheme; setTheme: (t: SyzygyTheme | null) => void }`. `setTheme(null)` goes back to the `theme` prop or the system.
 
-### Custom themes
+### Built-in text
 
-Build your own theme by composing the primitive objects:
+Override any built-in English string:
 
 ```tsx
-import { defaultTheme, SyzygyTheme } from 'syzygy-ui-rn';
-
-const brandTheme: SyzygyTheme = {
-  ...defaultTheme,
-  colors: {
-    ...defaultTheme.colors,
-    primary: '#FF6600',
-    onPrimary: '#FFFFFF',
-  },
-};
+<SyzygyThemeProvider strings={{ cancel: 'Abbrechen', retry: 'Erneut versuchen' }}>
 ```
+
+See `SyzygyStrings` for the full list.
 
 ## Components
 
-79 components across 9 categories, plus a set of `Animated`-driven transition helpers.
+72 components across 9 categories, plus a set of `Animated`-driven transition helpers.
 
-- **Buttons:** PrimaryButton, SecondaryButton, DestructiveButton, GhostButton, IconButton, LoadingButton (built-in spinner, disables itself while loading), FloatingActionButton (circular, elevated), ButtonGroup (segmented row; single- or multi-select via `multiSelect`)
-- **Inputs:** TextInput, SecureInput, SearchInput (debounced, with clear button), ToggleSwitch, CheckboxInput, RadioButtonInput, SliderInput, Dropdown, SegmentedControl, QuantityStepper, TextArea, OTPInput (auto-advancing focus), TagInput (chips via `Chip`), DatePickerField, TimePickerField (field/trigger only — RN core has no built-in date/time picker; consumer is responsible for rendering the picker UI), FormField (label/error/helper wrapper), PasswordStrengthIndicator (live length + character-class heuristic), SearchableDropdown (Dropdown's trigger + sheet rendering, with an inline case-insensitive filter field), PhoneInput (tappable flag + dial-code prefix; exposes both formatted and raw-digits values; small real starter country list, overridable via `countries`), CurrencyInput (`Intl.NumberFormat` currency display, raw numeric value parsed back out)
-- **Display:** Avatar, DividerLine, Chip, ListRow, SectionHeader, LazyImageView, StarRatingView, CountBadge, AvatarGroup (overlapping stack with "+N" overflow), StatsCard (aka MetricCard; label + value + trend), RatingInput (tappable counterpart to the read-only StarRatingView), PageControl (aka DotIndicator; read-only page-position dots, syncs with PagerView), Accordion (vertically stacked expandable sections; single-open by default, `allowMultipleOpen` for independent toggling), Timeline (aka ActivityFeed; connected dots/icons with title, subtitle, timestamp; `leading`/`trailing` alignment), ColorSwatch (circle/square color preview with optional label; `isSelected` border uses the `focus` token)
-- **Feedback:** LoadingView, EmptyStateView, ToastView, ShimmerView, ProgressBar, PullToRefresh, ErrorStateView, SkeletonView (shape-aware shimmer placeholder), CircularProgress (determinate + indeterminate), InlineAlert (aka Banner; 4 variants using the `*Muted` tokens), Snackbar (auto-dismissing, optional action), NetworkStatusBanner (controlled/presentational — accepts `isOffline` rather than self-detecting; see cross-platform note below), ConfirmDialog (preset confirm/cancel modal built on ModalDialog; `isDestructive` tints the confirm button)
-- **Overlay:** ModalDialog, BottomSheet, CollapsibleView, ActionSheet (bottom-anchored action list), Popover (anchored floating content), Tooltip (long-press label)
-- **Navigation:** BackButton, TabBar, BottomNavigationBar, AppBar, SideMenu (aka Drawer), FloatingTabBar (floating pill, icon **+** label — distinct from BottomNavigationBar's floating icon-only pill), StepIndicator (aka WizardSteps), Breadcrumbs — presentational only; this library has no navigation dependency, so wire `onPress`/`onSelectionChange` into your own navigator
+- **Buttons:** PrimaryButton, SecondaryButton, DestructiveButton, GhostButton, IconButton, FloatingActionButton (circular, elevated)
+- **Inputs:** TextInput, SecureInput, SearchInput (debounced, with clear button and `AbortSignal`), ToggleSwitch, CheckboxInput, RadioButtonInput, SliderInput, Dropdown (`searchable` adds a filter field), SegmentedControl (single- or multi-select via `multiSelect`), QuantityStepper, TextArea, OTPInput (system autofill and paste), TagInput (chips via `Chip`), DatePickerField, TimePickerField (field/trigger only — RN core has no built-in date/time picker; consumer is responsible for rendering the picker UI), FormField (label/error/helper wrapper), PasswordStrengthIndicator (live length + character-class heuristic), PhoneInput (tappable flag + dial-code prefix; exposes both formatted and raw-digits values; small real starter country list, overridable via `countries`), CurrencyInput (`Intl.NumberFormat` currency display, raw numeric value parsed back out)
+- **Display:** Avatar, DividerLine, Chip, ListRow, SectionHeader, LazyImageView, StarRatingView (tappable with `onRatingChanged`), CountBadge, AvatarGroup (overlapping stack with "+N" overflow), StatsCard (aka MetricCard; label + value + trend), PageControl (aka DotIndicator; read-only page-position dots, syncs with PagerView), Accordion (vertically stacked expandable sections; single-open by default, `allowMultipleOpen` for independent toggling), Timeline (aka ActivityFeed; connected dots/icons with title, subtitle, timestamp; `leading`/`trailing` alignment), ColorSwatch (circle/square color preview with optional label; `isSelected` border uses the `focus` token)
+- **Feedback:** LoadingView, EmptyStateView, ToastView, ProgressBar, PullToRefresh, ErrorStateView, SkeletonView (shape-aware shimmer placeholder), CircularProgress (determinate + indeterminate), InlineAlert (aka Banner; 4 variants using the `*Muted` tokens), Snackbar (auto-dismissing, optional action), NetworkStatusBanner (controlled/presentational — accepts `isOffline` rather than self-detecting; see cross-platform note below), ConfirmDialog (preset confirm/cancel modal built on ModalDialog; `isDestructive` tints the confirm button)
+- **Overlay:** ModalDialog, BottomSheet, ActionSheet (bottom-anchored action list), Popover (anchored floating content), Tooltip (long-press label)
+- **Navigation:** BackButton, TabBar, AppBar, SideMenu (aka Drawer), FloatingTabBar (floating pill; `showLabels={false}` for icons only), StepIndicator (aka WizardSteps), Breadcrumbs — presentational only; this library has no navigation dependency, so wire `onPress`/`onSelectionChange` into your own navigator
 - **Cards:** CardView
 - **Badges:** Badge
 - **Layout:** KeyboardAvoidingScrollView, PagerView (swipeable paged content; `onPageChange` reports the current page index for local state or navigator wiring), AdaptiveStack (row above `breakpoint` width, column below), FlowLayout (wrapping row with consistent inter-item spacing), StickyHeader (via core `ScrollView`'s `stickyHeaderIndices`), SafeAreaWrapper (core-only best-effort safe-area inset wrapper — real `SafeAreaView` on iOS, `StatusBar.currentHeight` top-inset fallback on Android; no bottom-gesture-bar insets or precise cutout handling on Android — use `react-native-safe-area-context` if you need that), LabeledDivider (DividerLine segments flanking a centered/leading/trailing label)
@@ -146,15 +160,11 @@ const brandTheme: SyzygyTheme = {
 
 **PagerView — placement note**: PagerView is a presentational paged-content component, not a navigation element. It has been moved from **Navigation** to **Layout** for that reason — wire its `onPageChange` output into your own navigator if you want navigation semantics.
 
-**NetworkStatusBanner — cross-platform note**: On iOS and Android, `NetworkStatusBanner` self-detects connectivity via first-party OS APIs and requires no `isOffline` prop. On React Native and Flutter, real network detection requires a third-party package that this library deliberately does not bundle, so the banner is controlled/presentational — pass `isOffline` from your own network state (e.g. `@react-native-community/netinfo`).
+**NetworkStatusBanner**: React Native has no built-in connectivity API, so the banner is controlled — pass `isOffline` from your own network state (e.g. `@react-native-community/netinfo`).
 
-## Upgrading to 3.0.0
+## Upgrading to 3.5.0
 
-- **Foundation 3.0.0 is now required** — add `"syzygy-foundation-rn": "^3.0.0"` to your `package.json` dependencies.
-- **Radius.xl corrected to 24** (was 16) — if you have hardcoded the value `16` for `xl` corner radius, update to `24`.
-- Install with: `npm install syzygy-ui-rn@3.0.0`
-
-See [CHANGELOG.md](CHANGELOG.md) for the full list of changes.
+3.5.0 has breaking changes (colours, system dark mode, removed duplicate components). See the migration notes in [CHANGELOG.md](CHANGELOG.md).
 
 ## Design Tokens
 
@@ -162,33 +172,7 @@ All tokens live under `src/tokens/` and are consumed as plain objects — e.g. `
 
 ### Colors (`getColors(scheme)`)
 
-Falls back to light for `'unspecified'`/`null`/`undefined`. Every color also has a matching `*Text` counterpart (e.g. `primaryText`) for text placed on top of it.
-
-| Token | Light | Dark |
-|---|---|---|
-| `background` | `#FFFFFF` | `#101012` |
-| `surface` | `#F5F5F7` | `#1C1C1F` |
-| `surfaceAlt` | `#ECECEE` | `#27272B` |
-| `surfaceSecondary` | `#EFEFF2` | `#232327` |
-| `surfaceTertiary` | `#E4E4E8` | `#2C2C31` |
-| `border` | `#D8D8DC` | `#3A3A3F` |
-| `separator` | `#D8D8DC` | `#3A3A3F` |
-| `textPrimary` | `#1A1A1E` | `#F5F5F7` |
-| `textSecondary` | `#6B6B72` | `#A5A5AC` |
-| `textTertiary` | `#9A9AA1` | `#6B6B72` |
-| `primary` | `#2F6FED` | `#5C8DF6` |
-| `primaryMuted` | `#E3ECFC` | `#1E2C47` |
-| `secondary` | `#ECECEE` | `#27272B` |
-| `destructive` / `error` | `#E5484D` | `#F2555A` |
-| `destructiveMuted` | `#FBE4E5` | `#3B2023` |
-| `success` | `#1F9254` | `#3DD68C` |
-| `successMuted` | `#E1F2E8` | `#1B3327` |
-| `warning` | `#B7791F` | `#E3A008` |
-| `warningMuted` | `#F8ECD9` | `#3A2E14` |
-| `disabled` | `#D8D8DC` | `#3A3A3F` |
-| `overlay` | `rgba(0,0,0,0.4)` | `rgba(0,0,0,0.6)` |
-| `link` | `#2F6FED` | `#5C8DF6` |
-| `focus` | `#2F6FED` | `#5C8DF6` |
+Falls back to light for `'unspecified'`/`null`/`undefined`. Text placed on a colour uses the matching `on*` token (e.g. `onPrimary`). The values are generated from the shared Syzygy token file into `src/tokens/colorTokens.generated.ts`; do not edit that file.
 
 ### Typography (`fontSizes`, `fontWeights`, `lineHeights`)
 
@@ -288,26 +272,18 @@ See the [Components](#components) list above for everything else available.
 ## Contributing & Releases
 
 ### Making a release
-Releases are fully automated. To publish a new version:
 
-1. Make your changes and ensure all tests pass:
-```sh
+1. Set the version in `package.json` and `syzygy.yml`, and add a `## [x.y.z]` entry to `CHANGELOG.md`.
+2. Check the work:
+   ```sh
    npm test
    npm run typecheck
    npm run lint
-```
+   ```
+3. Merge to `main` and wait for CI to pass.
+4. Push a bare version tag (no `v` prefix), for example `3.5.0`.
 
-2. Commit with the release prefix:
-```sh
-   git commit -m "release: 1.2.0 — description of changes"
-   git push origin main
-```
-
-3. The CI pipeline will automatically:
-   - Run all tests
-   - Sync package.json version to match the commit message
-   - Publish to npm via OIDC trusted publishing (no tokens needed)
-   - Create a GitHub release with the version tag
+The release workflow checks that CI passed and that the tag, `syzygy.yml`, `package.json` and `CHANGELOG.md` agree, publishes to npm with OIDC trusted publishing (no tokens), then creates the GitHub release.
 
 ### Version format
 Follow semver: `{major}.{minor}.{patch}`
@@ -328,4 +304,4 @@ Follow semver: `{major}.{minor}.{patch}`
 | `npm run reinstall` | Clean and reinstall all dependencies |
 
 ## License
-MIT
+MIT. Copyright (c) 2026 [Ayush Kumar Sethi](https://github.com/aks5686).

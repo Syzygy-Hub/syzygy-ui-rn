@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface ToggleSwitchProps {
   label: string;
@@ -20,15 +21,18 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
-    <View
-      style={[styles.container, { paddingVertical: theme.spacing.xs }, style]}
-      accessibilityLabel={accessibilityLabel ?? label}
-    >
-      <Text style={{ color: theme.colors.textPrimary }}>{label}</Text>
+    <View style={[styles.container, { paddingVertical: theme.spacing.xs }, style]}>
+      {/* The switch carries the label, so the visible text is not read a second time. */}
+      <Text
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        style={[theme.typography.callout, styles.label, { color: theme.colors.textPrimary }]}
+      >
+        {label}
+      </Text>
       <Switch
         value={value}
         onValueChange={onValueChange}
@@ -41,9 +45,12 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  label: {
+    flexShrink: 1,
   },
 });

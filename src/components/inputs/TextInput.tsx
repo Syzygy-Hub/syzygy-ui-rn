@@ -9,7 +9,8 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface TextInputProps extends Omit<RNTextInputProps, 'style'> {
   label: string;
@@ -29,8 +30,7 @@ export const TextInput: React.FC<TextInputProps> = ({
   theme: themeProp,
   ...rest
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
   const hasError = Boolean(error);
 
   return (
@@ -49,6 +49,7 @@ export const TextInput: React.FC<TextInputProps> = ({
       </Text>
       <RNTextInput
         accessibilityLabel={accessibilityLabel ?? label}
+        accessibilityHint={error}
         placeholderTextColor={theme.colors.textSecondary}
         style={[
           styles.input,
@@ -100,7 +101,7 @@ export const TextInput: React.FC<TextInputProps> = ({
 const styles = StyleSheet.create({
   label: {},
   input: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     borderWidth: 1,
   },
   error: {},

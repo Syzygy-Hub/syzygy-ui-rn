@@ -11,9 +11,15 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useReduceMotion, useTheme } from '../../utils/platform';
 
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+// Only the old Android architecture needs this; the new one warns about it.
+if (
+  Platform.OS === 'android' &&
+  !(globalThis as { nativeFabricUIManager?: unknown }).nativeFabricUIManager &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
@@ -40,12 +46,14 @@ export const Accordion: React.FC<AccordionProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const reduceMotion = useReduceMotion();
   const [openKeys, setOpenKeys] = useState<string[]>(initiallyOpenKeys ?? []);
 
   const toggle = (key: string) => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    if (!reduceMotion) {
+      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    }
     setOpenKeys((prev) => {
       const isOpen = prev.includes(key);
       if (allowMultipleOpen) {
@@ -56,24 +64,21 @@ export const Accordion: React.FC<AccordionProps> = ({
   };
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.surface }, style]}
-    >
+    <View style={[styles.container, { backgroundColor: theme.colors.surface }, style]}>
       {sections.map((section, index) => {
         const expanded = openKeys.includes(section.key);
         return (
           <View
             key={section.key}
             style={
-              index > 0
-                ? [styles.sectionDivider, { borderTopColor: theme.colors.border }]
-                : null
+              index > 0 ? [styles.sectionDivider, { borderTopColor: theme.colors.border }] : null
             }
           >
             <TouchableOpacity
               onPress={() => toggle(section.key)}
               accessibilityRole="button"
-              accessibilityLabel={`${section.title}, ${expanded ? 'expanded' : 'collapsed'}`}
+              accessibilityLabel={section.title}
+              accessibilityState={{ expanded }}
               style={[
                 styles.header,
                 {
@@ -94,7 +99,13 @@ export const Accordion: React.FC<AccordionProps> = ({
               >
                 {section.title}
               </Text>
-              <Text style={{ color: theme.colors.textSecondary }}>{expanded ? '⌃' : '⌄'}</Text>
+              <Text
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+                style={{ color: theme.colors.textSecondary }}
+              >
+                {expanded ? '⌃' : '⌄'}
+              </Text>
             </TouchableOpacity>
             {expanded ? (
               <View
@@ -124,11 +135,13 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   header: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  title: {},
+  title: {
+    flexShrink: 1,
+  },
   content: {},
 });

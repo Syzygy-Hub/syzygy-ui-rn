@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface SectionHeaderProps {
   title: string;
@@ -25,19 +19,12 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
-    <View
-      style={[
-        styles.container,
-        { paddingHorizontal: theme.spacing.md },
-        style,
-      ]}
-      accessibilityRole="header"
-    >
+    <View style={[styles.container, { paddingHorizontal: theme.spacing.md }, style]}>
       <Text
+        accessibilityRole="header"
         style={[
           styles.title,
           {
@@ -54,6 +41,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           onPress={onActionPress}
           accessibilityRole="button"
           accessibilityLabel={actionLabel}
+          style={styles.action}
         >
           <Text
             style={[
@@ -79,6 +67,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  title: {},
+  title: {
+    flexShrink: 1,
+  },
+  action: {
+    minHeight: MIN_TOUCH,
+    minWidth: MIN_TOUCH,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
   actionLabel: {},
 });

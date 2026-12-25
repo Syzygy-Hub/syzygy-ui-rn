@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface FloatingActionButtonProps {
   icon: React.ReactNode;
@@ -21,14 +22,14 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
 
   return (
     <TouchableOpacity
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? 'Action'}
+      accessibilityLabel={accessibilityLabel ?? strings.action}
       style={[
         styles.base,
         { ...theme.elevation.lg },

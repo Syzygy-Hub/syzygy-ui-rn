@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 import { TabBarItem } from './TabBarItem';
 
@@ -20,11 +21,11 @@ export function TabBar<T>({
   style,
   theme: themeProp,
 }: TabBarProps<T>) {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <View
+      accessibilityRole="tablist"
       style={[
         styles.container,
         {
@@ -41,7 +42,7 @@ export function TabBar<T>({
           <TouchableOpacity
             key={index}
             onPress={() => onSelectionChange(item.tag)}
-            accessibilityRole="button"
+            accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={item.label}
             style={styles.item}
@@ -72,7 +73,7 @@ const styles = StyleSheet.create({
   },
   item: {
     flex: 1,
-    minHeight: 48,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

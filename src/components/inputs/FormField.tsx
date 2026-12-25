@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface FormFieldProps {
   label: string;
@@ -20,8 +21,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
   const hasError = Boolean(error);
 
   return (
@@ -41,6 +41,7 @@ export const FormField: React.FC<FormFieldProps> = ({
       {children}
       {hasError ? (
         <Text
+          accessibilityLiveRegion="polite"
           style={[
             styles.caption,
             {

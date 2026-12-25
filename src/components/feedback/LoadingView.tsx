@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { ActivityIndicator, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface LoadingViewProps {
   message?: string;
@@ -23,14 +17,16 @@ export const LoadingView: React.FC<LoadingViewProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
 
   return (
     <View
       style={[styles.container, { padding: theme.spacing.lg }, style]}
+      accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={accessibilityLabel ?? message ?? 'Loading'}
+      accessibilityState={{ busy: true }}
+      accessibilityLabel={accessibilityLabel ?? message ?? strings.loading}
     >
       <ActivityIndicator size="large" color={theme.colors.primary} />
       {message ? (

@@ -1,0 +1,3247 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`dark snapshots Badge 1`] = `
+<View
+  accessibilityLabel="New"
+  accessibilityRole="text"
+  accessible={true}
+  style={
+    [
+      {
+        "alignSelf": "flex-start",
+      },
+      {
+        "backgroundColor": "#ADA7F0",
+        "borderRadius": 9999,
+        "paddingHorizontal": 8,
+        "paddingVertical": 4,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 12,
+          "fontWeight": "400",
+          "lineHeight": 16,
+        },
+        {
+          "color": "#17132E",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    New
+  </Text>
+</View>
+`;
+
+exports[`dark snapshots BottomSheet 1`] = `
+<Modal
+  animationType="fade"
+  onRequestClose={[Function]}
+  transparent={true}
+  visible={true}
+>
+  <View
+    onLayout={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+          "justifyContent": "flex-end",
+        },
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityLabel="Close"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "backgroundColor": "rgba(0,0,0,0.6)",
+          },
+        ]
+      }
+      testID="syzygy-scrim"
+    />
+    <View
+      accessibilityViewIsModal={true}
+      collapsable={false}
+      onAccessibilityEscape={[Function]}
+      style={
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderTopLeftRadius": 16,
+          "borderTopRightRadius": 16,
+          "maxHeight": "90%",
+          "padding": 24,
+          "paddingBottom": 32,
+          "transform": [
+            {
+              "translateY": 1334,
+            },
+          ],
+        }
+      }
+      testID="syzygy-sheet"
+    >
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no"
+        style={
+          [
+            {
+              "alignSelf": "center",
+              "borderRadius": 2,
+              "height": 4,
+              "width": 36,
+            },
+            {
+              "backgroundColor": "#48484A",
+              "marginBottom": 16,
+            },
+          ]
+        }
+      />
+      <RCTScrollView
+        bounces={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <Text>
+            Sheet
+          </Text>
+        </View>
+      </RCTScrollView>
+    </View>
+  </View>
+</Modal>
+`;
+
+exports[`dark snapshots CardView 1`] = `
+<View
+  style={
+    [
+      {
+        "borderWidth": 1,
+      },
+      {
+        "backgroundColor": "#1C1C1E",
+        "borderColor": "#48484A",
+        "borderRadius": 16,
+        "padding": 16,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text>
+    Card
+  </Text>
+</View>
+`;
+
+exports[`dark snapshots CircularProgress 1`] = `
+<View
+  accessibilityRole="progressbar"
+  accessibilityState={
+    {
+      "busy": false,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": 100,
+      "min": 0,
+      "now": 75,
+    }
+  }
+  accessible={true}
+  style={
+    [
+      {
+        "height": 40,
+        "width": 40,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "position": "absolute",
+        },
+        {
+          "borderRadius": 20,
+          "borderWidth": 4,
+          "height": 40,
+          "width": 40,
+        },
+        {
+          "borderColor": "#3A3A3C",
+        },
+      ]
+    }
+  />
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "overflow": "hidden",
+          "position": "absolute",
+        },
+        {
+          "height": 40,
+          "width": 20,
+        },
+        {
+          "left": 20,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "position": "absolute",
+          },
+          {
+            "height": 40,
+            "transform": [
+              {
+                "rotate": "180deg",
+              },
+            ],
+            "width": 40,
+          },
+          {
+            "left": -20,
+          },
+        ]
+      }
+      testID="syzygy-progress-right"
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+              "position": "absolute",
+            },
+            {
+              "height": 40,
+              "width": 20,
+            },
+            {
+              "left": 0,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "position": "absolute",
+              },
+              {
+                "borderRadius": 20,
+                "borderWidth": 4,
+                "height": 40,
+                "width": 40,
+              },
+              {
+                "left": 0,
+              },
+              {
+                "borderColor": "#ADA7F0",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "overflow": "hidden",
+          "position": "absolute",
+        },
+        {
+          "height": 40,
+          "width": 20,
+        },
+        {
+          "left": 0,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "position": "absolute",
+          },
+          {
+            "height": 40,
+            "transform": [
+              {
+                "rotate": "90deg",
+              },
+            ],
+            "width": 40,
+          },
+          {
+            "left": 0,
+          },
+        ]
+      }
+      testID="syzygy-progress-left"
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+              "position": "absolute",
+            },
+            {
+              "height": 40,
+              "width": 20,
+            },
+            {
+              "left": 20,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "position": "absolute",
+              },
+              {
+                "borderRadius": 20,
+                "borderWidth": 4,
+                "height": 40,
+                "width": 40,
+              },
+              {
+                "left": -20,
+              },
+              {
+                "borderColor": "#ADA7F0",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`dark snapshots ConfirmDialog 1`] = `
+<Modal
+  animationType="fade"
+  onRequestClose={[Function]}
+  transparent={true}
+  visible={true}
+>
+  <View
+    onLayout={[Function]}
+    style={
+      [
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+          },
+          {
+            "padding": 24,
+          },
+        ],
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityLabel="Close"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "backgroundColor": "rgba(0,0,0,0.6)",
+          },
+        ]
+      }
+      testID="syzygy-scrim"
+    />
+    <View
+      accessibilityViewIsModal={true}
+      onAccessibilityEscape={[Function]}
+      style={
+        [
+          {
+            "maxHeight": "90%",
+            "maxWidth": 400,
+            "width": "100%",
+          },
+          {
+            "backgroundColor": "#1C1C1E",
+            "borderRadius": 16,
+          },
+        ]
+      }
+      testID="syzygy-dialog"
+    >
+      <RCTScrollView
+        bounces={false}
+        contentContainerStyle={
+          {
+            "padding": 24,
+          }
+        }
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <Text
+            accessibilityRole="header"
+            style={
+              [
+                {},
+                {
+                  "color": "#F2F2F7",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                },
+              ]
+            }
+          >
+            Delete?
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "flexDirection": "row",
+                  "flexWrap": "wrap",
+                  "justifyContent": "flex-end",
+                },
+                {
+                  "marginTop": 24,
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityLabel="Cancel"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#3A3A3C",
+                  "borderRadius": 8,
+                  "justifyContent": "center",
+                  "marginRight": 8,
+                  "minHeight": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {},
+                    {
+                      "color": "#F2F2F7",
+                      "fontSize": 16,
+                    },
+                  ]
+                }
+              >
+                Cancel
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Confirm"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#ADA7F0",
+                  "borderRadius": 8,
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {},
+                    {
+                      "color": "#17132E",
+                      "fontSize": 16,
+                    },
+                  ]
+                }
+              >
+                Confirm
+              </Text>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+    </View>
+  </View>
+</Modal>
+`;
+
+exports[`dark snapshots OTPInput 1`] = `
+<View
+  style={
+    [
+      {
+        "alignSelf": "flex-start",
+        "flexDirection": "row",
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#48484A",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-0"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F2F2F7",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    >
+      1
+    </Text>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#48484A",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-1"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F2F2F7",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    >
+      2
+    </Text>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#48484A",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-2"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F2F2F7",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#48484A",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-3"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F2F2F7",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#48484A",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-4"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F2F2F7",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#48484A",
+          "borderRadius": 8,
+          "marginRight": 0,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-5"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F2F2F7",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <TextInput
+    accessibilityLabel="One-time code"
+    autoComplete="one-time-code"
+    caretHidden={true}
+    keyboardType="number-pad"
+    onBlur={[Function]}
+    onChangeText={[Function]}
+    onFocus={[Function]}
+    selectionColor="transparent"
+    style={
+      {
+        "bottom": 0,
+        "color": "transparent",
+        "fontSize": 1,
+        "left": 0,
+        "padding": 0,
+        "position": "absolute",
+        "right": 0,
+        "top": 0,
+      }
+    }
+    textContentType="oneTimeCode"
+    underlineColorAndroid="transparent"
+    value="12"
+  />
+</View>
+`;
+
+exports[`dark snapshots PrimaryButton 1`] = `
+<View
+  accessibilityLabel="Continue"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": false,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#ADA7F0",
+      "borderRadius": 8,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 21,
+        },
+        {
+          "textAlign": "center",
+        },
+        {
+          "color": "#17132E",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    Continue
+  </Text>
+</View>
+`;
+
+exports[`dark snapshots PrimaryButton disabled 1`] = `
+<View
+  accessibilityLabel="Continue"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": false,
+      "checked": undefined,
+      "disabled": true,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={false}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#3A3A3C",
+      "borderRadius": 8,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 21,
+        },
+        {
+          "textAlign": "center",
+        },
+        {
+          "color": "#8E8E95",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    Continue
+  </Text>
+</View>
+`;
+
+exports[`dark snapshots SecondaryButton 1`] = `
+<View
+  accessibilityLabel="Cancel"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": false,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#3A3A3C",
+      "borderColor": "#48484A",
+      "borderRadius": 8,
+      "borderWidth": 1,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 21,
+        },
+        {
+          "textAlign": "center",
+        },
+        {
+          "color": "#F2F2F7",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    Cancel
+  </Text>
+</View>
+`;
+
+exports[`dark snapshots SegmentedControl multiSelect 1`] = `
+<View
+  style={
+    [
+      {
+        "borderWidth": 1,
+        "flexDirection": "row",
+        "padding": 2,
+      },
+      {
+        "backgroundColor": "#1C1C1E",
+        "borderColor": "#48484A",
+        "borderRadius": 8,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    accessibilityLabel="Day"
+    accessibilityRole="checkbox"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": false,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": false,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "borderRadius": 4,
+        "flex": 1,
+        "justifyContent": "center",
+        "minHeight": 44,
+        "opacity": 1,
+        "paddingHorizontal": 8,
+      }
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#F2F2F7",
+          "fontSize": 13,
+        }
+      }
+    >
+      Day
+    </Text>
+  </View>
+  <View
+    accessibilityLabel="Week"
+    accessibilityRole="checkbox"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": true,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": true,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#ADA7F0",
+        "borderRadius": 4,
+        "flex": 1,
+        "justifyContent": "center",
+        "minHeight": 44,
+        "opacity": 1,
+        "paddingHorizontal": 8,
+      }
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#17132E",
+          "fontSize": 13,
+        }
+      }
+    >
+      Week
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`dark snapshots SliderInput 1`] = `
+<View>
+  <View
+    style={
+      [
+        {
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+        {
+          "marginBottom": 4,
+        },
+      ]
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 13,
+            "fontWeight": "400",
+            "lineHeight": 18,
+          },
+          {
+            "color": "#F2F2F7",
+          },
+        ]
+      }
+    >
+      Volume
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "fontSize": 13,
+            "fontWeight": "400",
+            "lineHeight": 18,
+          },
+          {
+            "color": "#B4B4BA",
+          },
+        ]
+      }
+    >
+      0.50
+    </Text>
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Volume"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 50,
+        "text": "0.50",
+      }
+    }
+    accessible={true}
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onMoveShouldSetResponderCapture={[Function]}
+    onResponderEnd={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderReject={[Function]}
+    onResponderRelease={[Function]}
+    onResponderStart={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    onStartShouldSetResponderCapture={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="syzygy-slider"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "height": 4,
+            "justifyContent": "center",
+          },
+          {
+            "backgroundColor": "#48484A",
+            "borderRadius": 9999,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "height": 4,
+              "left": 0,
+              "position": "absolute",
+            },
+            {
+              "backgroundColor": "#ADA7F0",
+              "borderRadius": 9999,
+              "width": "50%",
+            },
+          ]
+        }
+        testID="syzygy-slider-fill"
+      />
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "height": 24,
+              "marginLeft": -12,
+              "position": "absolute",
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#ADA7F0",
+              "left": "50%",
+            },
+          ]
+        }
+      />
+    </View>
+  </View>
+</View>
+`;
+
+exports[`dark snapshots Snackbar 1`] = `
+<View
+  style={
+    [
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "minHeight": 44,
+      },
+      {
+        "backgroundColor": "#F2F2F7",
+        "borderRadius": 8,
+        "paddingHorizontal": 16,
+        "paddingVertical": 8,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text
+    accessibilityLiveRegion="polite"
+    accessibilityRole="alert"
+    style={
+      [
+        {
+          "flexShrink": 1,
+        },
+        {
+          "color": "#1C1C1E",
+          "fontSize": 13,
+        },
+      ]
+    }
+  >
+    Saved
+  </Text>
+  <View
+    accessibilityLabel="Undo"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={false}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "flex-end",
+        "justifyContent": "center",
+        "minHeight": 44,
+        "minWidth": 44,
+        "opacity": 1,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {},
+          {
+            "color": "#2E2A5E",
+            "fontSize": 13,
+            "fontWeight": "600",
+            "marginLeft": 16,
+          },
+        ]
+      }
+    >
+      Undo
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`dark snapshots TabBar 1`] = `
+<View
+  accessibilityRole="tablist"
+  style={
+    [
+      {
+        "borderTopWidth": 0.5,
+        "flexDirection": "row",
+      },
+      {
+        "backgroundColor": "#1C1C1E",
+        "borderTopColor": "#48484A",
+        "paddingTop": 4,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    accessibilityLabel="Home"
+    accessibilityRole="tab"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": true,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flex": 1,
+        "justifyContent": "center",
+        "minHeight": 44,
+        "opacity": 1,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {},
+          {
+            "color": "#ADA7F0",
+            "fontSize": 12,
+          },
+        ]
+      }
+    >
+      Home
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`dark snapshots TextInput 1`] = `
+<View>
+  <Text
+    style={
+      [
+        {},
+        {
+          "color": "#B4B4BA",
+          "fontSize": 13,
+          "marginBottom": 4,
+        },
+      ]
+    }
+  >
+    Email
+  </Text>
+  <TextInput
+    accessibilityHint="Required"
+    accessibilityLabel="Email"
+    placeholderTextColor="#B4B4BA"
+    style={
+      [
+        {
+          "borderWidth": 1,
+          "minHeight": 44,
+        },
+        {
+          "backgroundColor": "#1C1C1E",
+          "borderColor": "#FF8A80",
+          "borderRadius": 8,
+          "color": "#F2F2F7",
+          "fontSize": 16,
+          "paddingHorizontal": 16,
+        },
+      ]
+    }
+    value="a@b.c"
+  />
+  <Text
+    style={
+      [
+        {},
+        {
+          "color": "#FF8A80",
+          "fontSize": 12,
+          "marginTop": 4,
+        },
+      ]
+    }
+  >
+    Required
+  </Text>
+</View>
+`;
+
+exports[`light snapshots Badge 1`] = `
+<View
+  accessibilityLabel="New"
+  accessibilityRole="text"
+  accessible={true}
+  style={
+    [
+      {
+        "alignSelf": "flex-start",
+      },
+      {
+        "backgroundColor": "#5B52C4",
+        "borderRadius": 9999,
+        "paddingHorizontal": 8,
+        "paddingVertical": 4,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 12,
+          "fontWeight": "400",
+          "lineHeight": 16,
+        },
+        {
+          "color": "#FFFFFF",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    New
+  </Text>
+</View>
+`;
+
+exports[`light snapshots BottomSheet 1`] = `
+<Modal
+  animationType="fade"
+  onRequestClose={[Function]}
+  transparent={true}
+  visible={true}
+>
+  <View
+    onLayout={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+          "justifyContent": "flex-end",
+        },
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityLabel="Close"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "backgroundColor": "rgba(0,0,0,0.4)",
+          },
+        ]
+      }
+      testID="syzygy-scrim"
+    />
+    <View
+      accessibilityViewIsModal={true}
+      collapsable={false}
+      onAccessibilityEscape={[Function]}
+      style={
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderTopLeftRadius": 16,
+          "borderTopRightRadius": 16,
+          "maxHeight": "90%",
+          "padding": 24,
+          "paddingBottom": 32,
+          "transform": [
+            {
+              "translateY": 1334,
+            },
+          ],
+        }
+      }
+      testID="syzygy-sheet"
+    >
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no"
+        style={
+          [
+            {
+              "alignSelf": "center",
+              "borderRadius": 2,
+              "height": 4,
+              "width": 36,
+            },
+            {
+              "backgroundColor": "#D1D1D6",
+              "marginBottom": 16,
+            },
+          ]
+        }
+      />
+      <RCTScrollView
+        bounces={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <Text>
+            Sheet
+          </Text>
+        </View>
+      </RCTScrollView>
+    </View>
+  </View>
+</Modal>
+`;
+
+exports[`light snapshots CardView 1`] = `
+<View
+  style={
+    [
+      {
+        "borderWidth": 1,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#D1D1D6",
+        "borderRadius": 16,
+        "padding": 16,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text>
+    Card
+  </Text>
+</View>
+`;
+
+exports[`light snapshots CircularProgress 1`] = `
+<View
+  accessibilityRole="progressbar"
+  accessibilityState={
+    {
+      "busy": false,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": 100,
+      "min": 0,
+      "now": 75,
+    }
+  }
+  accessible={true}
+  style={
+    [
+      {
+        "height": 40,
+        "width": 40,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "position": "absolute",
+        },
+        {
+          "borderRadius": 20,
+          "borderWidth": 4,
+          "height": 40,
+          "width": 40,
+        },
+        {
+          "borderColor": "#E9E9EF",
+        },
+      ]
+    }
+  />
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "overflow": "hidden",
+          "position": "absolute",
+        },
+        {
+          "height": 40,
+          "width": 20,
+        },
+        {
+          "left": 20,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "position": "absolute",
+          },
+          {
+            "height": 40,
+            "transform": [
+              {
+                "rotate": "180deg",
+              },
+            ],
+            "width": 40,
+          },
+          {
+            "left": -20,
+          },
+        ]
+      }
+      testID="syzygy-progress-right"
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+              "position": "absolute",
+            },
+            {
+              "height": 40,
+              "width": 20,
+            },
+            {
+              "left": 0,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "position": "absolute",
+              },
+              {
+                "borderRadius": 20,
+                "borderWidth": 4,
+                "height": 40,
+                "width": 40,
+              },
+              {
+                "left": 0,
+              },
+              {
+                "borderColor": "#5B52C4",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "overflow": "hidden",
+          "position": "absolute",
+        },
+        {
+          "height": 40,
+          "width": 20,
+        },
+        {
+          "left": 0,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "position": "absolute",
+          },
+          {
+            "height": 40,
+            "transform": [
+              {
+                "rotate": "90deg",
+              },
+            ],
+            "width": 40,
+          },
+          {
+            "left": 0,
+          },
+        ]
+      }
+      testID="syzygy-progress-left"
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+              "position": "absolute",
+            },
+            {
+              "height": 40,
+              "width": 20,
+            },
+            {
+              "left": 20,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "position": "absolute",
+              },
+              {
+                "borderRadius": 20,
+                "borderWidth": 4,
+                "height": 40,
+                "width": 40,
+              },
+              {
+                "left": -20,
+              },
+              {
+                "borderColor": "#5B52C4",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`light snapshots ConfirmDialog 1`] = `
+<Modal
+  animationType="fade"
+  onRequestClose={[Function]}
+  transparent={true}
+  visible={true}
+>
+  <View
+    onLayout={[Function]}
+    style={
+      [
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+          },
+          {
+            "padding": 24,
+          },
+        ],
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityLabel="Close"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "backgroundColor": "rgba(0,0,0,0.4)",
+          },
+        ]
+      }
+      testID="syzygy-scrim"
+    />
+    <View
+      accessibilityViewIsModal={true}
+      onAccessibilityEscape={[Function]}
+      style={
+        [
+          {
+            "maxHeight": "90%",
+            "maxWidth": 400,
+            "width": "100%",
+          },
+          {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": 16,
+          },
+        ]
+      }
+      testID="syzygy-dialog"
+    >
+      <RCTScrollView
+        bounces={false}
+        contentContainerStyle={
+          {
+            "padding": 24,
+          }
+        }
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <Text
+            accessibilityRole="header"
+            style={
+              [
+                {},
+                {
+                  "color": "#1C1C1E",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                },
+              ]
+            }
+          >
+            Delete?
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "flexDirection": "row",
+                  "flexWrap": "wrap",
+                  "justifyContent": "flex-end",
+                },
+                {
+                  "marginTop": 24,
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityLabel="Cancel"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#E9E9EF",
+                  "borderRadius": 8,
+                  "justifyContent": "center",
+                  "marginRight": 8,
+                  "minHeight": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {},
+                    {
+                      "color": "#1C1C1E",
+                      "fontSize": 16,
+                    },
+                  ]
+                }
+              >
+                Cancel
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Confirm"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#5B52C4",
+                  "borderRadius": 8,
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {},
+                    {
+                      "color": "#FFFFFF",
+                      "fontSize": 16,
+                    },
+                  ]
+                }
+              >
+                Confirm
+              </Text>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+    </View>
+  </View>
+</Modal>
+`;
+
+exports[`light snapshots OTPInput 1`] = `
+<View
+  style={
+    [
+      {
+        "alignSelf": "flex-start",
+        "flexDirection": "row",
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#D1D1D6",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-0"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#1C1C1E",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    >
+      1
+    </Text>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#D1D1D6",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-1"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#1C1C1E",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    >
+      2
+    </Text>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#D1D1D6",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-2"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#1C1C1E",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#D1D1D6",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-3"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#1C1C1E",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#D1D1D6",
+          "borderRadius": 8,
+          "marginRight": 8,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-4"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#1C1C1E",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderWidth": 1,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#D1D1D6",
+          "borderRadius": 8,
+          "marginRight": 0,
+        },
+      ]
+    }
+    testID="syzygy-otp-box-5"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 22,
+          },
+          {
+            "color": "#1C1C1E",
+            "fontWeight": "600",
+          },
+        ]
+      }
+    />
+  </View>
+  <TextInput
+    accessibilityLabel="One-time code"
+    autoComplete="one-time-code"
+    caretHidden={true}
+    keyboardType="number-pad"
+    onBlur={[Function]}
+    onChangeText={[Function]}
+    onFocus={[Function]}
+    selectionColor="transparent"
+    style={
+      {
+        "bottom": 0,
+        "color": "transparent",
+        "fontSize": 1,
+        "left": 0,
+        "padding": 0,
+        "position": "absolute",
+        "right": 0,
+        "top": 0,
+      }
+    }
+    textContentType="oneTimeCode"
+    underlineColorAndroid="transparent"
+    value="12"
+  />
+</View>
+`;
+
+exports[`light snapshots PrimaryButton 1`] = `
+<View
+  accessibilityLabel="Continue"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": false,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#5B52C4",
+      "borderRadius": 8,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 21,
+        },
+        {
+          "textAlign": "center",
+        },
+        {
+          "color": "#FFFFFF",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    Continue
+  </Text>
+</View>
+`;
+
+exports[`light snapshots PrimaryButton disabled 1`] = `
+<View
+  accessibilityLabel="Continue"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": false,
+      "checked": undefined,
+      "disabled": true,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={false}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#E9E9EF",
+      "borderRadius": 8,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 21,
+        },
+        {
+          "textAlign": "center",
+        },
+        {
+          "color": "#74747B",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    Continue
+  </Text>
+</View>
+`;
+
+exports[`light snapshots SecondaryButton 1`] = `
+<View
+  accessibilityLabel="Cancel"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": false,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#E9E9EF",
+      "borderColor": "#D1D1D6",
+      "borderRadius": 8,
+      "borderWidth": 1,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 21,
+        },
+        {
+          "textAlign": "center",
+        },
+        {
+          "color": "#1C1C1E",
+          "fontWeight": "600",
+        },
+      ]
+    }
+  >
+    Cancel
+  </Text>
+</View>
+`;
+
+exports[`light snapshots SegmentedControl multiSelect 1`] = `
+<View
+  style={
+    [
+      {
+        "borderWidth": 1,
+        "flexDirection": "row",
+        "padding": 2,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#D1D1D6",
+        "borderRadius": 8,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    accessibilityLabel="Day"
+    accessibilityRole="checkbox"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": false,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": false,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "borderRadius": 4,
+        "flex": 1,
+        "justifyContent": "center",
+        "minHeight": 44,
+        "opacity": 1,
+        "paddingHorizontal": 8,
+      }
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#1C1C1E",
+          "fontSize": 13,
+        }
+      }
+    >
+      Day
+    </Text>
+  </View>
+  <View
+    accessibilityLabel="Week"
+    accessibilityRole="checkbox"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": true,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": true,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#5B52C4",
+        "borderRadius": 4,
+        "flex": 1,
+        "justifyContent": "center",
+        "minHeight": 44,
+        "opacity": 1,
+        "paddingHorizontal": 8,
+      }
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#FFFFFF",
+          "fontSize": 13,
+        }
+      }
+    >
+      Week
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`light snapshots SliderInput 1`] = `
+<View>
+  <View
+    style={
+      [
+        {
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+        {
+          "marginBottom": 4,
+        },
+      ]
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 13,
+            "fontWeight": "400",
+            "lineHeight": 18,
+          },
+          {
+            "color": "#1C1C1E",
+          },
+        ]
+      }
+    >
+      Volume
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "fontSize": 13,
+            "fontWeight": "400",
+            "lineHeight": 18,
+          },
+          {
+            "color": "#55555C",
+          },
+        ]
+      }
+    >
+      0.50
+    </Text>
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Volume"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 50,
+        "text": "0.50",
+      }
+    }
+    accessible={true}
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onMoveShouldSetResponderCapture={[Function]}
+    onResponderEnd={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderReject={[Function]}
+    onResponderRelease={[Function]}
+    onResponderStart={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    onStartShouldSetResponderCapture={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="syzygy-slider"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "height": 4,
+            "justifyContent": "center",
+          },
+          {
+            "backgroundColor": "#D1D1D6",
+            "borderRadius": 9999,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "height": 4,
+              "left": 0,
+              "position": "absolute",
+            },
+            {
+              "backgroundColor": "#5B52C4",
+              "borderRadius": 9999,
+              "width": "50%",
+            },
+          ]
+        }
+        testID="syzygy-slider-fill"
+      />
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "height": 24,
+              "marginLeft": -12,
+              "position": "absolute",
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#5B52C4",
+              "left": "50%",
+            },
+          ]
+        }
+      />
+    </View>
+  </View>
+</View>
+`;
+
+exports[`light snapshots Snackbar 1`] = `
+<View
+  style={
+    [
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "minHeight": 44,
+      },
+      {
+        "backgroundColor": "#1C1C1E",
+        "borderRadius": 8,
+        "paddingHorizontal": 16,
+        "paddingVertical": 8,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text
+    accessibilityLiveRegion="polite"
+    accessibilityRole="alert"
+    style={
+      [
+        {
+          "flexShrink": 1,
+        },
+        {
+          "color": "#FFFFFF",
+          "fontSize": 13,
+        },
+      ]
+    }
+  >
+    Saved
+  </Text>
+  <View
+    accessibilityLabel="Undo"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={false}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "flex-end",
+        "justifyContent": "center",
+        "minHeight": 44,
+        "minWidth": 44,
+        "opacity": 1,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {},
+          {
+            "color": "#E4E2F8",
+            "fontSize": 13,
+            "fontWeight": "600",
+            "marginLeft": 16,
+          },
+        ]
+      }
+    >
+      Undo
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`light snapshots TabBar 1`] = `
+<View
+  accessibilityRole="tablist"
+  style={
+    [
+      {
+        "borderTopWidth": 0.5,
+        "flexDirection": "row",
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderTopColor": "#D1D1D6",
+        "paddingTop": 4,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    accessibilityLabel="Home"
+    accessibilityRole="tab"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": true,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flex": 1,
+        "justifyContent": "center",
+        "minHeight": 44,
+        "opacity": 1,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {},
+          {
+            "color": "#5B52C4",
+            "fontSize": 12,
+          },
+        ]
+      }
+    >
+      Home
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`light snapshots TextInput 1`] = `
+<View>
+  <Text
+    style={
+      [
+        {},
+        {
+          "color": "#55555C",
+          "fontSize": 13,
+          "marginBottom": 4,
+        },
+      ]
+    }
+  >
+    Email
+  </Text>
+  <TextInput
+    accessibilityHint="Required"
+    accessibilityLabel="Email"
+    placeholderTextColor="#55555C"
+    style={
+      [
+        {
+          "borderWidth": 1,
+          "minHeight": 44,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#C42B2B",
+          "borderRadius": 8,
+          "color": "#1C1C1E",
+          "fontSize": 16,
+          "paddingHorizontal": 16,
+        },
+      ]
+    }
+    value="a@b.c"
+  />
+  <Text
+    style={
+      [
+        {},
+        {
+          "color": "#C42B2B",
+          "fontSize": 12,
+          "marginTop": 4,
+        },
+      ]
+    }
+  >
+    Required
+  </Text>
+</View>
+`;

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface ColorSwatchProps {
   color: string;
@@ -24,8 +25,7 @@ export const ColorSwatch: React.FC<ColorSwatchProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
   const dynamicSwatchStyle = {
     width: size,
     height: size,
@@ -38,6 +38,7 @@ export const ColorSwatch: React.FC<ColorSwatchProps> = ({
     <View style={[styles.container, style]}>
       <View
         style={[styles.swatch, dynamicSwatchStyle]}
+        accessible
         accessibilityRole="image"
         accessibilityLabel={label ?? color}
         accessibilityState={{ selected: isSelected }}

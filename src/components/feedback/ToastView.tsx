@@ -1,13 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export type ToastVariant = 'success' | 'warning' | 'error';
 
@@ -26,22 +21,21 @@ export const ToastView: React.FC<ToastViewProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   const backgroundColor =
     variant === 'success'
       ? theme.colors.success
       : variant === 'warning'
-      ? theme.colors.warning
-      : theme.colors.error;
+        ? theme.colors.warning
+        : theme.colors.error;
 
   const textColor =
     variant === 'success'
       ? theme.colors.onSuccess
       : variant === 'warning'
-      ? theme.colors.onWarning
-      : theme.colors.onError;
+        ? theme.colors.onWarning
+        : theme.colors.onError;
 
   return (
     <View
@@ -55,6 +49,7 @@ export const ToastView: React.FC<ToastViewProps> = ({
         },
         style,
       ]}
+      accessible
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       accessibilityLabel={accessibilityLabel ?? message}
@@ -76,7 +71,7 @@ export const ToastView: React.FC<ToastViewProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     justifyContent: 'center',
   },
   text: {},

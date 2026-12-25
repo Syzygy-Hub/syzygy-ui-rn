@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface CountBadgeProps {
   count?: number;
@@ -16,8 +17,8 @@ export const CountBadge: React.FC<CountBadgeProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
 
   if (count != null && count > 0) {
     const display = count > maxDisplayCount ? `${maxDisplayCount}+` : `${count}`;
@@ -32,9 +33,11 @@ export const CountBadge: React.FC<CountBadgeProps> = ({
           },
           style,
         ]}
-        accessibilityLabel={`${count} unread`}
+        accessible
+        accessibilityLabel={strings.unreadCount(count)}
       >
         <Text
+          maxFontSizeMultiplier={1.5}
           style={[
             styles.count,
             {
@@ -51,20 +54,19 @@ export const CountBadge: React.FC<CountBadgeProps> = ({
 
   return (
     <View
-      style={[
-        styles.dot,
-        { backgroundColor: theme.colors.destructive },
-        style,
-      ]}
-      accessibilityLabel="New"
+      style={[styles.dot, { backgroundColor: theme.colors.destructive }, style]}
+      accessible
+      accessibilityLabel={strings.newItem}
     />
   );
 };
 
 const styles = StyleSheet.create({
   numeric: {
+    // Keeps a taller row from stretching the badge.
+    alignSelf: 'flex-start',
     minWidth: 16,
-    height: 16,
+    minHeight: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },

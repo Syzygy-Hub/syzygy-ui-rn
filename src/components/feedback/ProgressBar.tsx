@@ -1,10 +1,12 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface ProgressBarProps {
   progress: number;
+  accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
 }
@@ -13,12 +15,12 @@ const HEIGHT = 8;
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   progress,
+  accessibilityLabel,
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const clamped = Math.min(1, Math.max(0, progress));
+  const theme = useTheme(themeProp);
+  const clamped = Math.min(1, Math.max(0, progress || 0));
 
   return (
     <View
@@ -30,8 +32,10 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         },
         style,
       ]}
+      accessible
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 1, now: clamped }}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(clamped * 100) }}
     >
       <View
         style={[

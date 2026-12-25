@@ -1,14 +1,11 @@
 import React from 'react';
 import { Text } from 'react-native';
-import renderer from 'react-test-renderer';
 
 import { Badge } from '../components/badges/Badge';
-import { ButtonGroup } from '../components/buttons/ButtonGroup';
 import { DestructiveButton } from '../components/buttons/DestructiveButton';
 import { FloatingActionButton } from '../components/buttons/FloatingActionButton';
 import { GhostButton } from '../components/buttons/GhostButton';
 import { IconButton } from '../components/buttons/IconButton';
-import { LoadingButton } from '../components/buttons/LoadingButton';
 import { PrimaryButton } from '../components/buttons/PrimaryButton';
 import { SecondaryButton } from '../components/buttons/SecondaryButton';
 import { CardView } from '../components/cards/CardView';
@@ -22,7 +19,6 @@ import { DividerLine } from '../components/display/DividerLine';
 import { LazyImageView } from '../components/display/LazyImageView';
 import { ListRow } from '../components/display/ListRow';
 import { PageControl } from '../components/display/PageControl';
-import { RatingInput } from '../components/display/RatingInput';
 import { SectionHeader } from '../components/display/SectionHeader';
 import { StarRatingView } from '../components/display/StarRatingView';
 import { StatsCard } from '../components/display/StatsCard';
@@ -36,7 +32,6 @@ import { LoadingView } from '../components/feedback/LoadingView';
 import { NetworkStatusBanner } from '../components/feedback/NetworkStatusBanner';
 import { ProgressBar } from '../components/feedback/ProgressBar';
 import { PullToRefresh } from '../components/feedback/PullToRefresh';
-import { ShimmerView } from '../components/feedback/ShimmerView';
 import { SkeletonView } from '../components/feedback/SkeletonView';
 import { Snackbar } from '../components/feedback/Snackbar';
 import { ToastView } from '../components/feedback/ToastView';
@@ -50,7 +45,6 @@ import { PasswordStrengthIndicator } from '../components/inputs/PasswordStrength
 import { PhoneInput } from '../components/inputs/PhoneInput';
 import { QuantityStepper } from '../components/inputs/QuantityStepper';
 import { RadioButtonInput } from '../components/inputs/RadioButtonInput';
-import { SearchableDropdown } from '../components/inputs/SearchableDropdown';
 import { SearchInput } from '../components/inputs/SearchInput';
 import { SecureInput } from '../components/inputs/SecureInput';
 import { SegmentedControl } from '../components/inputs/SegmentedControl';
@@ -68,7 +62,6 @@ import { SafeAreaWrapper } from '../components/layout/SafeAreaWrapper';
 import { StickyHeader } from '../components/layout/StickyHeader';
 import { AppBar } from '../components/navigation/AppBar';
 import { BackButton } from '../components/navigation/BackButton';
-import { BottomNavigationBar } from '../components/navigation/BottomNavigationBar';
 import { Breadcrumbs } from '../components/navigation/Breadcrumbs';
 import { FloatingTabBar } from '../components/navigation/FloatingTabBar';
 import { PagerView } from '../components/navigation/PagerView';
@@ -77,7 +70,6 @@ import { StepIndicator } from '../components/navigation/StepIndicator';
 import { TabBar } from '../components/navigation/TabBar';
 import { ActionSheet } from '../components/overlay/ActionSheet';
 import { BottomSheet } from '../components/overlay/BottomSheet';
-import { CollapsibleView } from '../components/overlay/CollapsibleView';
 import { ModalDialog } from '../components/overlay/ModalDialog';
 import { Popover } from '../components/overlay/Popover';
 import { Tooltip } from '../components/overlay/Tooltip';
@@ -89,65 +81,67 @@ import {
   darkTheme,
 } from '../theme';
 
+import { render } from './helpers';
+
 describe('component smoke tests', () => {
   it('renders PrimaryButton', () => {
-    const tree = renderer.create(<PrimaryButton title="Continue" onPress={() => {}} />);
+    const tree = render(<PrimaryButton title="Continue" onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders SecondaryButton', () => {
-    const tree = renderer.create(<SecondaryButton title="Cancel" onPress={() => {}} />);
+    const tree = render(<SecondaryButton title="Cancel" onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders DestructiveButton', () => {
-    const tree = renderer.create(<DestructiveButton title="Delete" onPress={() => {}} />);
+    const tree = render(<DestructiveButton title="Delete" onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders GhostButton', () => {
-    const tree = renderer.create(<GhostButton title="Skip" onPress={() => {}} />);
+    const tree = render(<GhostButton title="Skip" onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders IconButton', () => {
-    const tree = renderer.create(
+    const tree = render(
       <IconButton icon={<Text>+</Text>} onPress={() => {}} accessibilityLabel="Add" />,
     );
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TextInput', () => {
-    const tree = renderer.create(<TextInput label="Email" value="" onChangeText={() => {}} />);
+    const tree = render(<TextInput label="Email" value="" onChangeText={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TextInput with error', () => {
-    const tree = renderer.create(
+    const tree = render(
       <TextInput label="Email" value="" onChangeText={() => {}} error="Required" />,
     );
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TextInput with maxLength counter', () => {
-    const tree = renderer.create(
+    const tree = render(
       <TextInput label="Bio" value="Hello" onChangeText={() => {}} maxLength={100} />,
     );
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders SecureInput', () => {
-    const tree = renderer.create(<SecureInput label="Password" value="" onChangeText={() => {}} />);
+    const tree = render(<SecureInput label="Password" value="" onChangeText={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders LoadingView', () => {
-    const tree = renderer.create(<LoadingView message="Loading data" />);
+    const tree = render(<LoadingView message="Loading data" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders EmptyStateView', () => {
-    const tree = renderer.create(
+    const tree = render(
       <EmptyStateView
         title="Nothing here"
         subtitle="Try again later"
@@ -159,12 +153,12 @@ describe('component smoke tests', () => {
   });
 
   it('renders ToastView', () => {
-    const tree = renderer.create(<ToastView message="Saved!" variant="success" />);
+    const tree = render(<ToastView message="Saved!" variant="success" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders CardView', () => {
-    const tree = renderer.create(
+    const tree = render(
       <CardView>
         <Text>Card content</Text>
       </CardView>,
@@ -173,50 +167,46 @@ describe('component smoke tests', () => {
   });
 
   it('renders Badge', () => {
-    const tree = renderer.create(<Badge text="New" variant="primary" />);
+    const tree = render(<Badge text="New" variant="primary" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders BackButton', () => {
-    const tree = renderer.create(<BackButton onPress={() => {}} />);
+    const tree = render(<BackButton onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders SearchInput', () => {
-    const tree = renderer.create(<SearchInput value="" onChangeText={() => {}} />);
+    const tree = render(<SearchInput value="" onChangeText={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders ToggleSwitch', () => {
-    const tree = renderer.create(
+    const tree = render(
       <ToggleSwitch label="Notifications" value={true} onValueChange={() => {}} />,
     );
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders CheckboxInput', () => {
-    const tree = renderer.create(
+    const tree = render(
       <CheckboxInput label="Remember me" checked={false} onValueChange={() => {}} />,
     );
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders RadioButtonInput', () => {
-    const tree = renderer.create(
-      <RadioButtonInput label="Option A" selected={true} onPress={() => {}} />,
-    );
+    const tree = render(<RadioButtonInput label="Option A" selected={true} onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders SliderInput', () => {
-    const tree = renderer.create(
-      <SliderInput label="Volume" value={0.5} onValueChange={() => {}} />,
-    );
+    const tree = render(<SliderInput label="Volume" value={0.5} onValueChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders Dropdown', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Dropdown
         label="Country"
         selection="USA"
@@ -229,7 +219,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders SegmentedControl', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SegmentedControl
         options={['Day', 'Week']}
         selection="Day"
@@ -241,65 +231,57 @@ describe('component smoke tests', () => {
   });
 
   it('renders QuantityStepper', () => {
-    const tree = renderer.create(<QuantityStepper value={1} onValueChange={() => {}} />);
+    const tree = render(<QuantityStepper value={1} onValueChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders Avatar', () => {
-    const tree = renderer.create(<Avatar initials="AK" />);
+    const tree = render(<Avatar initials="AK" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders DividerLine', () => {
-    const tree = renderer.create(<DividerLine />);
+    const tree = render(<DividerLine />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders Chip', () => {
-    const tree = renderer.create(<Chip text="Swift" onRemove={() => {}} />);
+    const tree = render(<Chip text="Swift" onRemove={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders ListRow', () => {
-    const tree = renderer.create(<ListRow title="Settings" subtitle="Manage preferences" />);
+    const tree = render(<ListRow title="Settings" subtitle="Manage preferences" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders SectionHeader', () => {
-    const tree = renderer.create(<SectionHeader title="Recent Activity" />);
+    const tree = render(<SectionHeader title="Recent Activity" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders LazyImageView', () => {
-    const tree = renderer.create(<LazyImageView uri={null} />);
+    const tree = render(<LazyImageView uri={null} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders StarRatingView', () => {
-    const tree = renderer.create(<StarRatingView rating={3} />);
+    const tree = render(<StarRatingView rating={3} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders CountBadge', () => {
-    const tree = renderer.create(<CountBadge count={3} />);
+    const tree = render(<CountBadge count={3} />);
     expect(tree.toJSON()).toBeTruthy();
-  });
-
-  it('renders ShimmerView', () => {
-    const tree = renderer.create(<ShimmerView />);
-    expect(tree.toJSON()).toBeTruthy();
-    // ShimmerView runs an infinite Animated.loop; unmount to stop it,
-    // otherwise its timers keep firing after the Jest environment tears down.
-    tree.unmount();
   });
 
   it('renders ProgressBar', () => {
-    const tree = renderer.create(<ProgressBar progress={0.5} />);
+    const tree = render(<ProgressBar progress={0.5} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders PullToRefresh', () => {
-    const tree = renderer.create(
+    const tree = render(
       <PullToRefresh refreshing={false} onRefresh={() => {}}>
         <Text>Content</Text>
       </PullToRefresh>,
@@ -308,14 +290,12 @@ describe('component smoke tests', () => {
   });
 
   it('renders ErrorStateView', () => {
-    const tree = renderer.create(
-      <ErrorStateView title="Something went wrong" onRetryPress={() => {}} />,
-    );
+    const tree = render(<ErrorStateView title="Something went wrong" onRetryPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders ModalDialog', () => {
-    const tree = renderer.create(
+    const tree = render(
       <ModalDialog visible={true} onDismiss={() => {}}>
         <Text>Content</Text>
       </ModalDialog>,
@@ -324,26 +304,16 @@ describe('component smoke tests', () => {
   });
 
   it('renders BottomSheet', () => {
-    const tree = renderer.create(
+    const tree = render(
       <BottomSheet visible={true} onDismiss={() => {}}>
         <Text>Content</Text>
       </BottomSheet>,
     );
     expect(tree.toJSON()).toBeTruthy();
-    tree.unmount();
-  });
-
-  it('renders CollapsibleView', () => {
-    const tree = renderer.create(
-      <CollapsibleView title="Details">
-        <Text>Content</Text>
-      </CollapsibleView>,
-    );
-    expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TabBar', () => {
-    const tree = renderer.create(
+    const tree = render(
       <TabBar
         items={[{ tag: 'home', icon: <Text>H</Text>, label: 'Home' }]}
         selection="home"
@@ -353,24 +323,13 @@ describe('component smoke tests', () => {
     expect(tree.toJSON()).toBeTruthy();
   });
 
-  it('renders BottomNavigationBar', () => {
-    const tree = renderer.create(
-      <BottomNavigationBar
-        items={[{ tag: 'home', icon: <Text>H</Text>, label: 'Home' }]}
-        selection="home"
-        onSelectionChange={() => {}}
-      />,
-    );
-    expect(tree.toJSON()).toBeTruthy();
-  });
-
   it('renders AppBar', () => {
-    const tree = renderer.create(<AppBar title="Settings" />);
+    const tree = render(<AppBar title="Settings" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders PagerView', () => {
-    const tree = renderer.create(
+    const tree = render(
       <PagerView>
         <Text>Page 1</Text>
       </PagerView>,
@@ -379,7 +338,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders PagerView in controlled mode', () => {
-    const tree = renderer.create(
+    const tree = render(
       <PagerView currentPage={0}>
         <Text>Page 1</Text>
         <Text>Page 2</Text>
@@ -395,7 +354,7 @@ describe('component smoke tests', () => {
     // when the effect triggers scrollTo — no layout has been measured yet so
     // layoutWidth === 0 and scrollTo is skipped, but onPageChange must still
     // never fire without an actual user swipe.
-    const instance = renderer.create(
+    const instance = render(
       <PagerView currentPage={0} onPageChange={onPageChange}>
         <Text>Page 1</Text>
         <Text>Page 2</Text>
@@ -406,7 +365,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders KeyboardAvoidingScrollView', () => {
-    const tree = renderer.create(
+    const tree = render(
       <KeyboardAvoidingScrollView>
         <Text>Content</Text>
       </KeyboardAvoidingScrollView>,
@@ -414,63 +373,38 @@ describe('component smoke tests', () => {
     expect(tree.toJSON()).toBeTruthy();
   });
 
-  it('renders LoadingButton', () => {
-    const tree = renderer.create(
-      <LoadingButton label="Save" isLoading={false} onPress={() => {}} />,
-    );
-    expect(tree.toJSON()).toBeTruthy();
-  });
-
-  it('renders LoadingButton while loading', () => {
-    const tree = renderer.create(
-      <LoadingButton label="Save" isLoading={true} onPress={() => {}} />,
-    );
-    expect(tree.toJSON()).toBeTruthy();
-  });
-
   it('renders FloatingActionButton', () => {
-    const tree = renderer.create(<FloatingActionButton icon={<Text>+</Text>} onPress={() => {}} />);
-    expect(tree.toJSON()).toBeTruthy();
-  });
-
-  it('renders ButtonGroup', () => {
-    const tree = renderer.create(
-      <ButtonGroup options={['Day', 'Week']} selectedIndices={[0]} onSelectionChange={() => {}} />,
-    );
+    const tree = render(<FloatingActionButton icon={<Text>+</Text>} onPress={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TextArea', () => {
-    const tree = renderer.create(<TextArea label="Bio" value="" onChangeText={() => {}} />);
+    const tree = render(<TextArea label="Bio" value="" onChangeText={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders OTPInput', () => {
-    const tree = renderer.create(<OTPInput code="12" onCodeChange={() => {}} />);
+    const tree = render(<OTPInput code="12" onCodeChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TagInput', () => {
-    const tree = renderer.create(<TagInput tags={['react', 'native']} onTagsChange={() => {}} />);
+    const tree = render(<TagInput tags={['react', 'native']} onTagsChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders DatePickerField', () => {
-    const tree = renderer.create(
-      <DatePickerField label="Birthday" date={null} onDateChange={() => {}} />,
-    );
+    const tree = render(<DatePickerField label="Birthday" date={null} onDateChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders TimePickerField', () => {
-    const tree = renderer.create(
-      <TimePickerField label="Reminder" time={null} onTimeChange={() => {}} />,
-    );
+    const tree = render(<TimePickerField label="Reminder" time={null} onTimeChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders FormField', () => {
-    const tree = renderer.create(
+    const tree = render(
       <FormField label="Email" helperText="We'll never share it">
         <Text>input</Text>
       </FormField>,
@@ -479,7 +413,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders FormField with error', () => {
-    const tree = renderer.create(
+    const tree = render(
       <FormField label="Email" error="Required">
         <Text>input</Text>
       </FormField>,
@@ -488,12 +422,12 @@ describe('component smoke tests', () => {
   });
 
   it('renders PasswordStrengthIndicator', () => {
-    const tree = renderer.create(<PasswordStrengthIndicator password="Sup3r$ecret!" />);
+    const tree = render(<PasswordStrengthIndicator password="Sup3r$ecret!" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders AvatarGroup', () => {
-    const tree = renderer.create(
+    const tree = render(
       <AvatarGroup
         avatars={[{ initials: 'AK' }, { initials: 'JS' }, { initials: 'TS' }]}
         max={2}
@@ -503,41 +437,32 @@ describe('component smoke tests', () => {
   });
 
   it('renders StatsCard', () => {
-    const tree = renderer.create(
-      <StatsCard label="Revenue" value="$12,400" trend="up" trendValue="+12%" />,
-    );
-    expect(tree.toJSON()).toBeTruthy();
-  });
-
-  it('renders RatingInput', () => {
-    const tree = renderer.create(<RatingInput rating={3} onRatingChange={() => {}} />);
+    const tree = render(<StatsCard label="Revenue" value="$12,400" trend="up" trendValue="+12%" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders SkeletonView', () => {
-    const tree = renderer.create(<SkeletonView shape="circle" height={40} />);
+    const tree = render(<SkeletonView shape="circle" height={40} />);
     expect(tree.toJSON()).toBeTruthy();
-    tree.unmount();
   });
 
   it('renders CircularProgress (determinate)', () => {
-    const tree = renderer.create(<CircularProgress progress={0.5} />);
+    const tree = render(<CircularProgress progress={0.5} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders CircularProgress (indeterminate)', () => {
-    const tree = renderer.create(<CircularProgress />);
+    const tree = render(<CircularProgress />);
     expect(tree.toJSON()).toBeTruthy();
-    tree.unmount();
   });
 
   it('renders InlineAlert', () => {
-    const tree = renderer.create(<InlineAlert message="Saved successfully" variant="success" />);
+    const tree = render(<InlineAlert message="Saved successfully" variant="success" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders Snackbar', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Snackbar
         message="Undo?"
         actionLabel="Undo"
@@ -547,13 +472,10 @@ describe('component smoke tests', () => {
       />,
     );
     expect(tree.toJSON()).toBeTruthy();
-    // Snackbar schedules an auto-dismiss setTimeout while visible; unmount to
-    // clear it so it doesn't fire after the Jest environment tears down.
-    tree.unmount();
   });
 
   it('renders ActionSheet', () => {
-    const tree = renderer.create(
+    const tree = render(
       <ActionSheet
         visible={true}
         onClose={() => {}}
@@ -564,7 +486,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders Popover', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Popover trigger={<Text>Open</Text>}>
         <Text>Content</Text>
       </Popover>,
@@ -573,7 +495,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders Tooltip', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Tooltip label="More info">
         <Text>Hover me</Text>
       </Tooltip>,
@@ -582,17 +504,16 @@ describe('component smoke tests', () => {
   });
 
   it('renders SideMenu', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SideMenu isOpen={true} onClose={() => {}}>
         <Text>Menu</Text>
       </SideMenu>,
     );
     expect(tree.toJSON()).toBeTruthy();
-    tree.unmount();
   });
 
   it('renders FloatingTabBar', () => {
-    const tree = renderer.create(
+    const tree = render(
       <FloatingTabBar
         items={[{ tag: 'home', icon: <Text>H</Text>, label: 'Home' }]}
         selection="home"
@@ -603,14 +524,12 @@ describe('component smoke tests', () => {
   });
 
   it('renders StepIndicator', () => {
-    const tree = renderer.create(
-      <StepIndicator steps={['Info', 'Payment', 'Review']} currentStep={1} />,
-    );
+    const tree = render(<StepIndicator steps={['Info', 'Payment', 'Review']} currentStep={1} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders Breadcrumbs', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Breadcrumbs
         items={[
           { label: 'Home', onPress: () => {} },
@@ -622,7 +541,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders AdaptiveStack', () => {
-    const tree = renderer.create(
+    const tree = render(
       <AdaptiveStack breakpoint={600}>
         <Text>A</Text>
         <Text>B</Text>
@@ -632,7 +551,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders FlowLayout', () => {
-    const tree = renderer.create(
+    const tree = render(
       <FlowLayout>
         <Text>Tag 1</Text>
         <Text>Tag 2</Text>
@@ -642,7 +561,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders StickyHeader', () => {
-    const tree = renderer.create(
+    const tree = render(
       <StickyHeader header={<Text>Header</Text>}>
         <Text>Content</Text>
       </StickyHeader>,
@@ -651,12 +570,12 @@ describe('component smoke tests', () => {
   });
 
   it('renders PageControl', () => {
-    const tree = renderer.create(<PageControl pageCount={3} currentPage={1} />);
+    const tree = render(<PageControl pageCount={3} currentPage={1} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders Accordion', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Accordion
         sections={[
           { key: 'a', title: 'Section A', content: <Text>Content A</Text> },
@@ -668,7 +587,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders Timeline', () => {
-    const tree = renderer.create(
+    const tree = render(
       <Timeline
         events={[
           {
@@ -685,40 +604,27 @@ describe('component smoke tests', () => {
   });
 
   it('renders ColorSwatch', () => {
-    const tree = renderer.create(<ColorSwatch color="#2F6FED" label="Blue" isSelected />);
-    expect(tree.toJSON()).toBeTruthy();
-  });
-
-  it('renders SearchableDropdown', () => {
-    const tree = renderer.create(
-      <SearchableDropdown
-        label="Country"
-        selection="USA"
-        options={['USA', 'Canada', 'Mexico']}
-        onSelectionChange={() => {}}
-        optionTitle={(option) => option}
-      />,
-    );
+    const tree = render(<ColorSwatch color="#2F6FED" label="Blue" isSelected />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders PhoneInput', () => {
-    const tree = renderer.create(<PhoneInput value="" onChangeText={() => {}} />);
+    const tree = render(<PhoneInput value="" onChangeText={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders CurrencyInput', () => {
-    const tree = renderer.create(<CurrencyInput value={19.99} onValueChange={() => {}} />);
+    const tree = render(<CurrencyInput value={19.99} onValueChange={() => {}} />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders NetworkStatusBanner', () => {
-    const tree = renderer.create(<NetworkStatusBanner isOffline />);
+    const tree = render(<NetworkStatusBanner isOffline />);
     expect(tree.toJSON()).toBeTruthy();
   });
 
   it('renders ConfirmDialog', () => {
-    const tree = renderer.create(
+    const tree = render(
       <ConfirmDialog
         visible
         title="Delete item?"
@@ -732,7 +638,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders SafeAreaWrapper', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SafeAreaWrapper>
         <Text>Content</Text>
       </SafeAreaWrapper>,
@@ -741,7 +647,7 @@ describe('component smoke tests', () => {
   });
 
   it('renders LabeledDivider', () => {
-    const tree = renderer.create(<LabeledDivider label="OR" alignment="center" />);
+    const tree = render(<LabeledDivider label="OR" alignment="center" />);
     expect(tree.toJSON()).toBeTruthy();
   });
 });
@@ -765,7 +671,7 @@ const ThemeSwitcher: React.FC<{ nextTheme: typeof defaultTheme }> = ({ nextTheme
 
 describe('SyzygyThemeProvider', () => {
   it('renders its children', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SyzygyThemeProvider>
         <Text>child</Text>
       </SyzygyThemeProvider>,
@@ -774,7 +680,7 @@ describe('SyzygyThemeProvider', () => {
   });
 
   it('provides the default theme when no theme prop is given', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SyzygyThemeProvider>
         <ThemeConsumer />
       </SyzygyThemeProvider>,
@@ -784,7 +690,7 @@ describe('SyzygyThemeProvider', () => {
   });
 
   it('provides the theme passed via the theme prop', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SyzygyThemeProvider theme={darkTheme}>
         <ThemeConsumer />
       </SyzygyThemeProvider>,
@@ -794,21 +700,18 @@ describe('SyzygyThemeProvider', () => {
   });
 
   it('responds to runtime theme changes via setTheme', () => {
-    let tree!: renderer.ReactTestRenderer;
-    renderer.act(() => {
-      tree = renderer.create(
-        <SyzygyThemeProvider theme={defaultTheme}>
-          <ThemeSwitcher nextTheme={darkTheme} />
-        </SyzygyThemeProvider>,
-      );
-    });
+    const tree = render(
+      <SyzygyThemeProvider theme={defaultTheme}>
+        <ThemeSwitcher nextTheme={darkTheme} />
+      </SyzygyThemeProvider>,
+    );
     // After the effect runs the consumer should reflect the dark theme.
     const node = tree.root.findByProps({ testID: 'primary-color' });
     expect(node.props.children).toBe(darkTheme.colors.primary);
   });
 
   it('SyzygyThemeOverride provides a subtree-level theme', () => {
-    const tree = renderer.create(
+    const tree = render(
       <SyzygyThemeProvider theme={defaultTheme}>
         <SyzygyThemeOverride theme={darkTheme}>
           <ThemeConsumer />

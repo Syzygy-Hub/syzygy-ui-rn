@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface CheckboxInputProps {
   label: string;
@@ -27,8 +21,7 @@ export const CheckboxInput: React.FC<CheckboxInputProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   const boxStyle = {
     borderRadius: theme.radius.sm,
@@ -44,12 +37,20 @@ export const CheckboxInput: React.FC<CheckboxInputProps> = ({
       accessibilityLabel={accessibilityLabel ?? label}
       style={[styles.container, style]}
     >
-      <View
-        style={[styles.box, boxStyle]}
-      >
-        {checked ? <Text style={{ color: theme.colors.onPrimary }}>{'✓'}</Text> : null}
+      <View style={[styles.box, boxStyle]}>
+        {checked ? (
+          <Text allowFontScaling={false} style={{ color: theme.colors.onPrimary }}>
+            {'✓'}
+          </Text>
+        ) : null}
       </View>
-      <Text style={[styles.label, { marginLeft: theme.spacing.sm, color: theme.colors.textPrimary }]}>
+      <Text
+        style={[
+          theme.typography.callout,
+          styles.label,
+          { marginLeft: theme.spacing.sm, color: theme.colors.textPrimary },
+        ]}
+      >
         {label}
       </Text>
     </TouchableOpacity>
@@ -58,7 +59,7 @@ export const CheckboxInput: React.FC<CheckboxInputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -69,5 +70,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: {},
+  label: {
+    flexShrink: 1,
+  },
 });

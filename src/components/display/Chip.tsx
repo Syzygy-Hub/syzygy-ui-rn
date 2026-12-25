@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface ChipProps {
   text: string;
@@ -19,8 +13,10 @@ export interface ChipProps {
 
 /** A compact tag/chip with an optional trailing remove button. */
 export const Chip: React.FC<ChipProps> = ({ text, onRemove, style, theme: themeProp }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
+  // A removable chip gets its height from the remove button's touch target.
+  const chipPadding = onRemove ? 0 : theme.spacing.xs;
 
   return (
     <View
@@ -28,13 +24,12 @@ export const Chip: React.FC<ChipProps> = ({ text, onRemove, style, theme: themeP
         styles.container,
         {
           paddingHorizontal: theme.spacing.sm,
-          paddingVertical: theme.spacing.xs,
+          paddingVertical: chipPadding,
           borderRadius: theme.radius.full,
           backgroundColor: theme.colors.surfaceSecondary,
         },
         style,
       ]}
-      accessibilityLabel={text}
     >
       <Text
         style={[
@@ -51,7 +46,7 @@ export const Chip: React.FC<ChipProps> = ({ text, onRemove, style, theme: themeP
         <TouchableOpacity
           onPress={onRemove}
           accessibilityRole="button"
-          accessibilityLabel={`Remove ${text}`}
+          accessibilityLabel={strings.removeTag(text)}
           style={[styles.remove, { marginLeft: theme.spacing.xs }]}
         >
           <Text style={{ color: theme.colors.textSecondary }}>{'✕'}</Text>
@@ -68,8 +63,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   remove: {
-    minWidth: 20,
-    minHeight: 20,
+    minWidth: MIN_TOUCH,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

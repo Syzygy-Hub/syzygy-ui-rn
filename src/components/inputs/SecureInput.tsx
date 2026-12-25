@@ -10,10 +10,10 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
-export interface SecureInputProps
-  extends Omit<RNTextInputProps, 'style' | 'secureTextEntry'> {
+export interface SecureInputProps extends Omit<RNTextInputProps, 'style' | 'secureTextEntry'> {
   label: string;
   error?: string;
   style?: StyleProp<ViewStyle>;
@@ -29,8 +29,8 @@ export const SecureInput: React.FC<SecureInputProps> = ({
   theme: themeProp,
   ...rest
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const [visible, setVisible] = useState(false);
   const hasError = Boolean(error);
 
@@ -61,6 +61,7 @@ export const SecureInput: React.FC<SecureInputProps> = ({
       >
         <RNTextInput
           accessibilityLabel={accessibilityLabel ?? label}
+          accessibilityHint={error}
           placeholderTextColor={theme.colors.textSecondary}
           secureTextEntry={!visible}
           style={[
@@ -75,7 +76,7 @@ export const SecureInput: React.FC<SecureInputProps> = ({
         <TouchableOpacity
           onPress={() => setVisible((v) => !v)}
           accessibilityRole="button"
-          accessibilityLabel={visible ? 'Hide password' : 'Show password'}
+          accessibilityLabel={visible ? strings.hidePassword : strings.showPassword}
           style={styles.toggle}
         >
           <Text
@@ -86,7 +87,7 @@ export const SecureInput: React.FC<SecureInputProps> = ({
               },
             ]}
           >
-            {visible ? 'Hide' : 'Show'}
+            {visible ? strings.hide : strings.show}
           </Text>
         </TouchableOpacity>
       </View>
@@ -111,18 +112,18 @@ export const SecureInput: React.FC<SecureInputProps> = ({
 const styles = StyleSheet.create({
   label: {},
   inputRow: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
   },
   input: {
     flex: 1,
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
   },
   toggle: {
-    minWidth: 44,
-    minHeight: 44,
+    minWidth: MIN_TOUCH,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

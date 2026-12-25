@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface PasswordStrengthIndicatorProps {
   password: string;
@@ -10,13 +11,6 @@ export interface PasswordStrengthIndicatorProps {
 }
 
 type Strength = 0 | 1 | 2 | 3;
-
-const LABELS: Record<Strength, string> = {
-  0: 'Weak',
-  1: 'Fair',
-  2: 'Strong',
-  3: 'Very Strong',
-};
 
 export const scorePasswordStrength = (password: string): Strength => {
   if (!password) return 0;
@@ -40,22 +34,28 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const strength = scorePasswordStrength(password);
   const segments = [0, 1, 2, 3];
+  const label = [
+    strings.passwordWeak,
+    strings.passwordFair,
+    strings.passwordStrong,
+    strings.passwordVeryStrong,
+  ][strength];
 
   const colorForStrength =
     strength === 0
       ? theme.colors.error
       : strength === 1
-      ? theme.colors.warning
-      : strength === 2
-      ? theme.colors.primary
-      : theme.colors.success;
+        ? theme.colors.warning
+        : strength === 2
+          ? theme.colors.primary
+          : theme.colors.success;
 
   return (
-    <View style={style} accessibilityLabel={`Password strength: ${LABELS[strength]}`}>
+    <View style={style} accessible accessibilityLabel={strings.passwordStrength(label)}>
       <View style={styles.segments}>
         {segments.map((segment) => (
           <View
@@ -82,7 +82,7 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
           },
         ]}
       >
-        {LABELS[strength]}
+        {label}
       </Text>
     </View>
   );

@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface SnackbarProps {
   message: string;
@@ -24,16 +25,19 @@ export const Snackbar: React.FC<SnackbarProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+
+  // Read through a ref so that a new callback identity does not restart the timer.
+  const dismiss = useRef(onDismiss);
+  dismiss.current = onDismiss;
 
   useEffect(() => {
     if (!isVisible) {
       return undefined;
     }
-    const timer = setTimeout(onDismiss, duration);
+    const timer = setTimeout(() => dismiss.current(), duration);
     return () => clearTimeout(timer);
-  }, [isVisible, duration, onDismiss]);
+  }, [isVisible, duration]);
 
   if (!isVisible) {
     return null;
@@ -51,11 +55,10 @@ export const Snackbar: React.FC<SnackbarProps> = ({
         },
         style,
       ]}
-      accessibilityRole="alert"
-      accessibilityLabel={message}
-      accessibilityLiveRegion="polite"
     >
       <Text
+        accessibilityRole="alert"
+        accessibilityLiveRegion="polite"
         style={[
           styles.message,
           {
@@ -71,6 +74,7 @@ export const Snackbar: React.FC<SnackbarProps> = ({
           onPress={onAction}
           accessibilityRole="button"
           accessibilityLabel={actionLabel}
+          style={styles.actionButton}
         >
           <Text
             style={[
@@ -79,7 +83,8 @@ export const Snackbar: React.FC<SnackbarProps> = ({
                 fontSize: theme.typography.footnote.fontSize,
                 fontWeight: theme.typography.headline.fontWeight,
                 marginLeft: theme.spacing.md,
-                color: theme.colors.primary,
+                // Readable on the inverse background in light and dark.
+                color: theme.colors.primaryMuted,
               },
             ]}
           >
@@ -96,10 +101,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
   },
   message: {
     flexShrink: 1,
   },
   action: {},
+  actionButton: {
+    minHeight: MIN_TOUCH,
+    minWidth: MIN_TOUCH,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
 });

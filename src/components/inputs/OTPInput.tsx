@@ -1,13 +1,17 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import {
+  Platform,
   StyleProp,
   StyleSheet,
+  Text,
   TextInput as RNTextInput,
   View,
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { sanitizeOneTimeCode } from '../../utils/inputParsers';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface OTPInputProps {
   length?: number;
@@ -18,6 +22,10 @@ export interface OTPInputProps {
   theme?: SyzygyTheme;
 }
 
+/**
+ * Digit boxes drawn over one invisible text field, so that system code autofill, paste and
+ * backspace work as they do in any other field.
+ */
 export const OTPInput: React.FC<OTPInputProps> = ({
   length = 6,
   code,
@@ -26,55 +34,67 @@ export const OTPInput: React.FC<OTPInputProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const inputs = useRef<(RNTextInput | null)[]>([]);
-  const boxes = Array.from({ length }, (_, i) => i);
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
+  const [isFocused, setIsFocused] = useState(false);
+  const current = sanitizeOneTimeCode(code, length);
 
-  const handleChangeText = (text: string, index: number) => {
-    const digit = text.slice(-1);
-    const chars = code.split('');
-    chars[index] = digit;
-    const next = chars.join('').slice(0, length);
-    onCodeChange(next);
-    if (digit && index < length - 1) {
-      inputs.current[index + 1]?.focus();
-    }
+  const handleChangeText = (text: string) => {
+    // A whole code pasted after some typed digits replaces them.
+    const added = text.startsWith(current)
+      ? sanitizeOneTimeCode(text.slice(current.length), length)
+      : '';
+    onCodeChange(sanitizeOneTimeCode(added.length >= length ? added : text, length));
   };
 
-  const handleKeyPress = (key: string, index: number) => {
-    if (key === 'Backspace' && !code[index] && index > 0) {
-      inputs.current[index - 1]?.focus();
-    }
-  };
+  const active = Math.min(current.length, length - 1);
+  const gapAfter = (index: number) => (index < length - 1 ? theme.spacing.sm : 0);
 
   return (
-    <View style={[styles.container, style]} accessibilityLabel={accessibilityLabel ?? 'One-time code'}>
-      {boxes.map((index) => (
-        <RNTextInput
+    <View style={[styles.container, style]}>
+      {Array.from({ length }, (_, index) => (
+        <View
           key={index}
-          ref={(ref) => {
-            inputs.current[index] = ref;
-          }}
-          value={code[index] ?? ''}
-          onChangeText={(text) => handleChangeText(text, index)}
-          onKeyPress={({ nativeEvent }) => handleKeyPress(nativeEvent.key, index)}
-          keyboardType="number-pad"
-          maxLength={1}
-          accessibilityLabel={`Digit ${index + 1}`}
+          testID={`syzygy-otp-box-${index}`}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
           style={[
             styles.box,
             {
               borderRadius: theme.radius.md,
-              fontSize: theme.typography.body.fontSize,
-              fontWeight: theme.typography.headline.fontWeight,
+              marginRight: gapAfter(index),
               backgroundColor: theme.colors.surface,
-              borderColor: theme.colors.border,
-              color: theme.colors.textPrimary,
+              borderColor: isFocused && index === active ? theme.colors.focus : theme.colors.border,
             },
           ]}
-        />
+        >
+          <Text
+            style={[
+              theme.typography.body,
+              {
+                fontWeight: theme.typography.headline.fontWeight,
+                color: theme.colors.textPrimary,
+              },
+            ]}
+          >
+            {current[index] ?? ''}
+          </Text>
+        </View>
       ))}
+      <RNTextInput
+        value={current}
+        onChangeText={handleChangeText}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+        keyboardType="number-pad"
+        textContentType="oneTimeCode"
+        autoComplete={Platform.OS === 'android' ? 'sms-otp' : 'one-time-code'}
+        caretHidden
+        underlineColorAndroid="transparent"
+        selectionColor="transparent"
+        accessibilityLabel={accessibilityLabel ?? strings.oneTimeCode}
+        style={styles.input}
+      />
     </View>
   );
 };
@@ -82,12 +102,25 @@ export const OTPInput: React.FC<OTPInputProps> = ({
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    alignSelf: 'flex-start',
   },
   box: {
-    width: 44,
-    height: 44,
+    minWidth: 44,
+    minHeight: MIN_TOUCH,
     borderWidth: 1,
-    textAlign: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // The text itself is invisible; the boxes show the digits. A tiny font keeps the cursor
+  // at the end wherever the row is tapped.
+  input: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    color: 'transparent',
+    fontSize: 1,
+    padding: 0,
   },
 });

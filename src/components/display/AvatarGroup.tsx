@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 import { Avatar, AvatarProps } from './Avatar';
 
@@ -21,13 +22,17 @@ export const AvatarGroup: React.FC<AvatarGroupProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const visible = avatars.slice(0, max);
   const overflow = avatars.length - visible.length;
 
   return (
-    <View style={[styles.container, style]} accessibilityLabel={`${avatars.length} people`}>
+    <View
+      style={[styles.container, style]}
+      accessible
+      accessibilityLabel={strings.peopleCount(avatars.length)}
+    >
       {visible.map((avatarProps, index) => {
         const dynamicItemStyle = {
           marginLeft: index === 0 ? 0 : OVERLAP,
@@ -53,6 +58,7 @@ export const AvatarGroup: React.FC<AvatarGroupProps> = ({
           ]}
         >
           <Text
+            maxFontSizeMultiplier={1.5}
             style={[
               styles.overflowText,
               {

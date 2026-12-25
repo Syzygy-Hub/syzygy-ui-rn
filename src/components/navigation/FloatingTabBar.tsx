@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 import { TabBarItem } from './TabBarItem';
 
@@ -9,6 +10,8 @@ export interface FloatingTabBarProps<T> {
   items: TabBarItem<T>[];
   selection: T;
   onSelectionChange: (tag: T) => void;
+  /** `false` gives a compact, icon-only pill. Labels are still read by screen readers. */
+  showLabels?: boolean;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
 }
@@ -17,17 +20,18 @@ export function FloatingTabBar<T>({
   items,
   selection,
   onSelectionChange,
+  showLabels = true,
   style,
   theme: themeProp,
 }: FloatingTabBarProps<T>) {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <View
+      accessibilityRole="tablist"
       style={[
         styles.container,
-        { ...theme.elevation.md },
+        theme.elevation.md,
         {
           borderRadius: theme.radius.full,
           paddingVertical: theme.spacing.xs,
@@ -43,11 +47,11 @@ export function FloatingTabBar<T>({
           <TouchableOpacity
             key={index}
             onPress={() => onSelectionChange(item.tag)}
-            accessibilityRole="button"
+            accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={item.label}
             style={[
-              styles.item,
+              showLabels ? styles.item : styles.iconItem,
               {
                 borderRadius: theme.radius.full,
                 paddingHorizontal: theme.spacing.sm,
@@ -57,15 +61,19 @@ export function FloatingTabBar<T>({
             ]}
           >
             {item.icon}
-            <Text
-              style={{
-                color: selected ? theme.colors.primary : theme.colors.textSecondary,
-                fontSize: theme.typography.caption.fontSize,
-                marginTop: theme.spacing.xxs,
-              }}
-            >
-              {item.label}
-            </Text>
+            {showLabels ? (
+              <Text
+                style={[
+                  theme.typography.caption,
+                  {
+                    color: selected ? theme.colors.textPrimary : theme.colors.textSecondary,
+                    marginTop: theme.spacing.xxs,
+                  },
+                ]}
+              >
+                {item.label}
+              </Text>
+            ) : null}
           </TouchableOpacity>
         );
       })}
@@ -80,6 +88,13 @@ const styles = StyleSheet.create({
   },
   item: {
     minWidth: 64,
+    minHeight: MIN_TOUCH,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconItem: {
+    minWidth: MIN_TOUCH,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

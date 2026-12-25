@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 import {
-  FlatList,
-  Modal,
-  Pressable,
   StyleProp,
   StyleSheet,
   Text,
@@ -12,7 +9,10 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { sanitizePhoneNumber } from '../../utils/inputParsers';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
+import { OptionSheet } from '../overlay/OptionSheet';
 
 export interface PhoneCountry {
   code: string;
@@ -41,6 +41,10 @@ export const DEFAULT_PHONE_COUNTRIES: PhoneCountry[] = [
 
 export interface PhoneInputProps {
   value: string;
+  /**
+   * `raw` is the digits, with a leading "+" if typed, or "" when cleared. `formatted` adds the
+   * flag and dial code of the selected country (not added to a number that starts with "+").
+   */
   onChangeText: (raw: string, formatted: string) => void;
   countries?: PhoneCountry[];
   selectedCountryCode?: string;
@@ -50,7 +54,10 @@ export interface PhoneInputProps {
   theme?: SyzygyTheme;
 }
 
-const stripToDigits = (text: string) => text.replace(/[^0-9]/g, '');
+const formatPhone = (raw: string, country: PhoneCountry): string => {
+  if (!raw) return '';
+  return raw.startsWith('+') ? raw : `${country.flag} ${country.dialCode} ${raw}`;
+};
 
 export const PhoneInput: React.FC<PhoneInputProps> = ({
   value,
@@ -62,24 +69,21 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [country, setCountry] = useState<PhoneCountry>(
-    countries.find((c) => c.code === selectedCountryCode) ?? countries[0]
-  );
+  const [picked, setPicked] = useState<string | undefined>(undefined);
+  const code = selectedCountryCode ?? picked;
+  const country = countries.find((c) => c.code === code) ?? countries[0];
+  const raw = sanitizePhoneNumber(value);
+
+  const emit = (next: string, nextCountry: PhoneCountry) =>
+    onChangeText(next, formatPhone(next, nextCountry));
 
   const handleCountrySelect = (next: PhoneCountry) => {
-    setCountry(next);
-    setPickerOpen(false);
+    setPicked(next.code);
     onCountryChange?.(next);
-    const raw = stripToDigits(value);
-    onChangeText(raw, `${next.flag} ${next.dialCode} ${raw}`);
-  };
-
-  const handleChangeText = (text: string) => {
-    const raw = stripToDigits(text);
-    onChangeText(raw, `${country.flag} ${country.dialCode} ${raw}`);
+    emit(raw, next);
   };
 
   return (
@@ -97,19 +101,24 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
         <TouchableOpacity
           onPress={() => setPickerOpen(true)}
           accessibilityRole="button"
-          accessibilityLabel={`Country code, ${country.name}, ${country.dialCode}`}
+          accessibilityLabel={strings.countryCode(country.name, country.dialCode)}
+          accessibilityState={{ expanded: pickerOpen }}
           style={[styles.prefix, { paddingHorizontal: theme.spacing.sm }]}
         >
-          <Text style={{ color: theme.colors.textPrimary }}>{`${country.flag} ${country.dialCode}`}</Text>
+          <Text style={{ color: theme.colors.textPrimary }}>
+            {`${country.flag} ${country.dialCode}`}
+          </Text>
         </TouchableOpacity>
         <View style={[styles.divider, { backgroundColor: theme.colors.border }]} />
         <RNTextInput
-          value={stripToDigits(value)}
-          onChangeText={handleChangeText}
+          value={raw}
+          onChangeText={(text) => emit(sanitizePhoneNumber(text), country)}
           keyboardType="phone-pad"
-          placeholder="Phone number"
+          textContentType="telephoneNumber"
+          autoComplete="tel"
+          placeholder={strings.phoneNumber}
           placeholderTextColor={theme.colors.textSecondary}
-          accessibilityLabel={accessibilityLabel ?? 'Phone number'}
+          accessibilityLabel={accessibilityLabel ?? strings.phoneNumber}
           style={[
             styles.input,
             {
@@ -120,53 +129,29 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
           ]}
         />
       </View>
-      <Modal
+      <OptionSheet
         visible={pickerOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setPickerOpen(false)}
-      >
-        <Pressable style={[styles.backdrop, { backgroundColor: `rgba(0,0,0,${theme.colors.overlayAlpha})` }]} onPress={() => setPickerOpen(false)}>
-          <View
-            style={[
-              styles.sheet,
-              {
-                borderTopLeftRadius: theme.radius.lg,
-                borderTopRightRadius: theme.radius.lg,
-                backgroundColor: theme.colors.surface,
-              },
-            ]}
-          >
-            <FlatList
-              data={countries}
-              keyExtractor={(item) => item.code}
-              renderItem={({ item }) => (
-                <TouchableOpacity
-                  onPress={() => handleCountrySelect(item)}
-                  style={[styles.option, { paddingHorizontal: theme.spacing.md }]}
-                >
-                  <Text
-                    style={{ color: theme.colors.textPrimary }}
-                  >{`${item.flag}  ${item.name} (${item.dialCode})`}</Text>
-                </TouchableOpacity>
-              )}
-            />
-          </View>
-        </Pressable>
-      </Modal>
+        onClose={() => setPickerOpen(false)}
+        options={countries}
+        optionTitle={(item) => `${item.flag}  ${item.name} (${item.dialCode})`}
+        isSelected={(item) => item.code === country.code}
+        onSelect={handleCountrySelect}
+        theme={theme}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   row: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
   },
   prefix: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
+    minWidth: MIN_TOUCH,
     justifyContent: 'center',
   },
   divider: {
@@ -175,16 +160,6 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-  },
-  backdrop: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  sheet: {
-    maxHeight: '60%',
-  },
-  option: {
-    minHeight: 44,
-    justifyContent: 'center',
+    minHeight: MIN_TOUCH,
   },
 });

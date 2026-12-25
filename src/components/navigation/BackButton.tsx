@@ -1,13 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface BackButtonProps {
   onPress: () => void;
@@ -19,13 +14,14 @@ export interface BackButtonProps {
 
 export const BackButton: React.FC<BackButtonProps> = ({
   onPress,
-  label = 'Back',
+  label: labelProp,
   style,
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
+  const label = labelProp ?? strings.back;
 
   return (
     <TouchableOpacity
@@ -71,8 +67,8 @@ export const BackButton: React.FC<BackButtonProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
-    minWidth: 44,
+    minHeight: MIN_TOUCH,
+    minWidth: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
   },

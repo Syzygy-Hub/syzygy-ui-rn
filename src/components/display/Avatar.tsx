@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export type AvatarSize = 'small' | 'medium' | 'large';
 
@@ -14,19 +15,28 @@ const DIMENSIONS: Record<AvatarSize, number> = {
 export interface AvatarProps {
   initials: string;
   size?: AvatarSize;
+  /** The person's name. Default: the initials. */
+  accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
 }
 
 /** A circular avatar showing a fallback initials label. */
-export const Avatar: React.FC<AvatarProps> = ({ initials, size = 'medium', style, theme: themeProp }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+export const Avatar: React.FC<AvatarProps> = ({
+  initials,
+  size = 'medium',
+  accessibilityLabel,
+  style,
+  theme: themeProp,
+}) => {
+  const theme = useTheme(themeProp);
   const dimension = DIMENSIONS[size];
 
   return (
     <View
-      accessibilityLabel={initials}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={accessibilityLabel ?? initials}
       style={[
         styles.container,
         {
@@ -39,6 +49,7 @@ export const Avatar: React.FC<AvatarProps> = ({ initials, size = 'medium', style
       ]}
     >
       <Text
+        maxFontSizeMultiplier={1.5}
         style={[
           styles.initials,
           {

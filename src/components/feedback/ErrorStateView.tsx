@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface ErrorStateViewProps {
   title: string;
@@ -15,21 +16,26 @@ export interface ErrorStateViewProps {
 export const ErrorStateView: React.FC<ErrorStateViewProps> = ({
   title,
   subtitle,
-  retryLabel = 'Retry',
+  retryLabel,
   onRetryPress,
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
+  const retryText = retryLabel ?? strings.retry;
 
   return (
-    <View
-      style={[styles.container, { padding: theme.spacing.xl }, style]}
-      accessibilityRole="text"
-    >
-      <Text style={[styles.icon, { color: theme.colors.destructive }]}>{'⚠'}</Text>
+    <View style={[styles.container, { padding: theme.spacing.xl }, style]}>
       <Text
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        style={[styles.icon, { color: theme.colors.destructive }]}
+      >
+        {'⚠'}
+      </Text>
+      <Text
+        accessibilityRole="header"
         style={[
           styles.title,
           {
@@ -59,7 +65,7 @@ export const ErrorStateView: React.FC<ErrorStateViewProps> = ({
       <TouchableOpacity
         onPress={onRetryPress}
         accessibilityRole="button"
-        accessibilityLabel={retryLabel}
+        accessibilityLabel={retryText}
         style={[
           styles.cta,
           {
@@ -76,7 +82,7 @@ export const ErrorStateView: React.FC<ErrorStateViewProps> = ({
             color: theme.colors.onPrimary,
           }}
         >
-          {retryLabel}
+          {retryText}
         </Text>
       </TouchableOpacity>
     </View>
@@ -89,7 +95,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   icon: {
-    fontSize: 40, // Hardcoded: warning glyph size
+    fontSize: 40,
   },
   title: {
     textAlign: 'center',
@@ -98,7 +104,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   cta: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     justifyContent: 'center',
   },
 });

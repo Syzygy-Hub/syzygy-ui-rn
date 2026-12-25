@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface NetworkStatusBannerProps {
   isOffline: boolean;
@@ -15,14 +16,15 @@ export interface NetworkStatusBannerProps {
 export const NetworkStatusBanner: React.FC<NetworkStatusBannerProps> = ({
   isOffline,
   anchor = 'top',
-  message = 'No internet connection',
+  message,
   manualOverride,
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const visible = manualOverride ?? isOffline;
+  const text = message ?? strings.noInternet;
 
   if (!visible) {
     return null;
@@ -36,8 +38,10 @@ export const NetworkStatusBanner: React.FC<NetworkStatusBannerProps> = ({
         anchor === 'top' ? styles.anchorTop : styles.anchorBottom,
         style,
       ]}
+      accessible
       accessibilityRole="alert"
-      accessibilityLabel={message}
+      accessibilityLabel={text}
+      accessibilityLiveRegion="assertive"
     >
       <Text
         style={[
@@ -48,7 +52,7 @@ export const NetworkStatusBanner: React.FC<NetworkStatusBannerProps> = ({
           },
         ]}
       >
-        {message}
+        {text}
       </Text>
     </View>
   );

@@ -1,11 +1,14 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface PageControlProps {
   pageCount: number;
   currentPage: number;
+  /** Lets screen-reader users move between pages. */
+  onPageChange?: (page: number) => void;
   activeColor?: string;
   inactiveColor?: string;
   style?: StyleProp<ViewStyle>;
@@ -15,21 +18,30 @@ export interface PageControlProps {
 export const PageControl: React.FC<PageControlProps> = ({
   pageCount,
   currentPage,
+  onPageChange,
   activeColor,
   inactiveColor,
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const active = activeColor ?? theme.colors.primary;
   const inactive = inactiveColor ?? theme.colors.border;
 
   return (
     <View
       style={[styles.container, style]}
-      accessibilityRole="adjustable"
-      accessibilityLabel={`Page ${currentPage + 1} of ${pageCount}`}
+      accessible
+      accessibilityRole={onPageChange ? 'adjustable' : 'text'}
+      accessibilityLabel={strings.pageOf(currentPage + 1, pageCount)}
+      accessibilityActions={
+        onPageChange ? [{ name: 'increment' }, { name: 'decrement' }] : undefined
+      }
+      onAccessibilityAction={(event) => {
+        const next = currentPage + (event.nativeEvent.actionName === 'increment' ? 1 : -1);
+        if (next >= 0 && next < pageCount) onPageChange?.(next);
+      }}
     >
       {Array.from({ length: pageCount }, (_, index) => (
         <View
@@ -50,6 +62,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    minHeight: 24,
   },
   dot: {
     width: 8,

@@ -1,7 +1,8 @@
 import React from 'react';
 import { RefreshControl, ScrollView, StyleProp, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface PullToRefreshProps {
   refreshing: boolean;
@@ -18,8 +19,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <ScrollView
@@ -30,6 +30,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
           onRefresh={onRefresh}
           tintColor={theme.colors.primary}
           colors={[theme.colors.primary]}
+          progressBackgroundColor={theme.colors.surface}
         />
       }
     >

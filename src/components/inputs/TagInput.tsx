@@ -1,13 +1,8 @@
 import React, { useState } from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  TextInput as RNTextInput,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, TextInput as RNTextInput, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 import { Chip } from '../display/Chip';
 
 export interface TagInputProps {
@@ -22,13 +17,13 @@ export interface TagInputProps {
 export const TagInput: React.FC<TagInputProps> = ({
   tags,
   onTagsChange,
-  placeholder = 'Add a tag',
+  placeholder,
   style,
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const [draft, setDraft] = useState('');
 
   const commitDraft = () => {
@@ -55,7 +50,6 @@ export const TagInput: React.FC<TagInputProps> = ({
         },
         style,
       ]}
-      accessibilityLabel={accessibilityLabel ?? 'Tags'}
     >
       {tags.map((tag, index) => (
         <Chip
@@ -71,7 +65,8 @@ export const TagInput: React.FC<TagInputProps> = ({
         onChangeText={setDraft}
         onSubmitEditing={commitDraft}
         onBlur={commitDraft}
-        placeholder={placeholder}
+        placeholder={placeholder ?? strings.addTag}
+        accessibilityLabel={accessibilityLabel ?? strings.tags}
         placeholderTextColor={theme.colors.textSecondary}
         style={[
           styles.input,
@@ -97,6 +92,6 @@ const styles = StyleSheet.create({
   input: {
     flexGrow: 1,
     minWidth: 80,
-    minHeight: 32,
+    minHeight: MIN_TOUCH,
   },
 });
