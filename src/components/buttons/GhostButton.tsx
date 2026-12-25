@@ -1,81 +1,19 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  ViewStyle,
-} from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
-export interface GhostButtonProps {
-  title: string;
-  onPress: () => void;
-  disabled?: boolean;
-  loading?: boolean;
-  style?: StyleProp<ViewStyle>;
-  accessibilityLabel?: string;
-  theme?: SyzygyTheme;
-}
+import { ButtonBase, ButtonBaseProps } from './ButtonBase';
 
-export const GhostButton: React.FC<GhostButtonProps> = ({
-  title,
-  onPress,
-  disabled = false,
-  loading = false,
-  style,
-  accessibilityLabel,
-  theme: themeProp,
-}) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const isDisabled = disabled || loading;
+export type GhostButtonProps = ButtonBaseProps;
 
+export const GhostButton: React.FC<GhostButtonProps> = (props) => {
+  const theme = useTheme(props.theme);
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={isDisabled}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? title}
-      accessibilityState={{ disabled: isDisabled, busy: loading }}
-      style={[
-        styles.base,
-        {
-          paddingHorizontal: theme.spacing.md,
-          paddingVertical: theme.spacing.sm,
-          borderRadius: theme.radius.md,
-        },
-        style,
-      ]}
-    >
-      {loading ? (
-        <ActivityIndicator color={theme.colors.primary} />
-      ) : (
-        <Text
-          style={[
-            styles.text,
-            {
-              fontSize: theme.typography.callout.fontSize,
-              fontWeight: theme.typography.headline.fontWeight,
-              color: isDisabled ? theme.colors.textDisabled : theme.colors.primary,
-            },
-          ]}
-        >
-          {title}
-        </Text>
-      )}
-    </TouchableOpacity>
+    <ButtonBase
+      {...props}
+      theme={theme}
+      background="transparent"
+      foreground={theme.colors.primary}
+    />
   );
 };
-
-const styles = StyleSheet.create({
-  base: {
-    minHeight: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
-  },
-  text: {},
-});

@@ -9,14 +9,19 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface SearchInputProps {
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
   debounceMs?: number;
-  onSearchTextChanged?: (text: string) => void;
+  /**
+   * Called once per distinct text, after `debounceMs` without typing. `signal` is aborted when a
+   * newer search starts, so a slow earlier request can be dropped.
+   */
+  onSearchTextChanged?: (text: string, signal?: AbortSignal) => void;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   theme?: SyzygyTheme;
@@ -25,25 +30,36 @@ export interface SearchInputProps {
 export const SearchInput: React.FC<SearchInputProps> = ({
   value,
   onChangeText,
-  placeholder = 'Search',
+  placeholder,
   debounceMs = 300,
   onSearchTextChanged,
   style,
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
+  const hint = placeholder ?? strings.search;
+
+  // Read through a ref so that a new callback identity does not restart the search.
+  const search = useRef(onSearchTextChanged);
+  search.current = onSearchTextChanged;
+  const lastSearched = useRef('');
+  const controller = useRef<AbortController | undefined>(undefined);
 
   useEffect(() => {
-    if (!onSearchTextChanged) return;
-    if (timer.current !== undefined) clearTimeout(timer.current);
-    timer.current = setTimeout(() => onSearchTextChanged(value), debounceMs);
-    return () => {
-      if (timer.current !== undefined) clearTimeout(timer.current);
-    };
-  }, [value, debounceMs, onSearchTextChanged]);
+    if (value === lastSearched.current) return undefined;
+    const timer = setTimeout(() => {
+      lastSearched.current = value;
+      controller.current?.abort();
+      controller.current =
+        typeof AbortController === 'undefined' ? undefined : new AbortController();
+      search.current?.(value, controller.current?.signal);
+    }, debounceMs);
+    return () => clearTimeout(timer);
+  }, [value, debounceMs]);
+
+  useEffect(() => () => controller.current?.abort(), []);
 
   return (
     <View
@@ -58,13 +74,21 @@ export const SearchInput: React.FC<SearchInputProps> = ({
         style,
       ]}
     >
-      <Text style={{ color: theme.colors.textSecondary }}>{'\u{1F50D}'}</Text>
+      <Text
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        style={{ color: theme.colors.textSecondary }}
+      >
+        {'\u{1F50D}'}
+      </Text>
       <RNTextInput
         value={value}
         onChangeText={onChangeText}
-        placeholder={placeholder}
+        placeholder={hint}
         placeholderTextColor={theme.colors.textSecondary}
-        accessibilityLabel={accessibilityLabel ?? placeholder}
+        accessibilityLabel={accessibilityLabel ?? hint}
+        accessibilityRole="search"
+        returnKeyType="search"
         style={[
           styles.input,
           {
@@ -78,7 +102,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
         <TouchableOpacity
           onPress={() => onChangeText('')}
           accessibilityRole="button"
-          accessibilityLabel="Clear search"
+          accessibilityLabel={strings.clearSearch}
           style={styles.clear}
         >
           <Text style={{ color: theme.colors.textSecondary }}>{'✕'}</Text>
@@ -90,18 +114,18 @@ export const SearchInput: React.FC<SearchInputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
   },
   input: {
     flex: 1,
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
   },
   clear: {
-    minWidth: 44,
-    minHeight: 44,
+    minWidth: MIN_TOUCH,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface SafeAreaWrapperProps {
   children: React.ReactNode;
@@ -20,19 +21,16 @@ export interface SafeAreaWrapperProps {
 export const SafeAreaWrapper: React.FC<SafeAreaWrapperProps> = ({
   children,
   style,
-  // theme prop accepted but layout component does not consume it
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  theme: _theme,
+  theme: themeProp,
 }) => {
+  const theme = useTheme(themeProp);
+  const background = { backgroundColor: theme.colors.background };
+
   if (Platform.OS === 'ios') {
-    return <SafeAreaView style={[styles.fill, style]}>{children}</SafeAreaView>;
+    return <SafeAreaView style={[styles.fill, background, style]}>{children}</SafeAreaView>;
   }
 
-  return (
-    <View style={[styles.fill, styles.androidTopInset, style]}>
-      {children}
-    </View>
-  );
+  return <View style={[styles.fill, styles.androidTopInset, background, style]}>{children}</View>;
 };
 
 const styles = StyleSheet.create({
@@ -40,6 +38,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   androidTopInset: {
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0,
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 0) : 0,
   },
 });

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface StepIndicatorProps {
   steps: string[];
@@ -16,13 +17,16 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
 
   return (
     <View
       style={[styles.container, style]}
-      accessibilityLabel={`Step ${currentStep + 1} of ${steps.length}`}
+      accessible
+      accessibilityLabel={[strings.stepOf(currentStep + 1, steps.length), steps[currentStep]]
+        .filter(Boolean)
+        .join(', ')}
     >
       {steps.map((label, index) => {
         const isCompleted = index < currentStep;
@@ -41,15 +45,16 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                         borderColor: theme.colors.primary,
                       }
                     : isActive
-                    ? [styles.nodeActive, { borderColor: theme.colors.primary }]
-                    : {
-                        backgroundColor: theme.colors.surfaceSecondary,
-                        borderColor: theme.colors.border,
-                      },
+                      ? [styles.nodeActive, { borderColor: theme.colors.primary }]
+                      : {
+                          backgroundColor: theme.colors.surfaceSecondary,
+                          borderColor: theme.colors.border,
+                        },
                 ]}
               >
                 {isCompleted ? (
                   <Text
+                    allowFontScaling={false}
                     style={[
                       styles.checkmark,
                       {
@@ -71,7 +76,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                     color: isPending ? theme.colors.textSecondary : theme.colors.textPrimary,
                   },
                 ]}
-                numberOfLines={1}
+                numberOfLines={2}
               >
                 {label}
               </Text>
@@ -103,8 +108,8 @@ const styles = StyleSheet.create({
     width: 64,
   },
   node: {
-    width: 24,
-    height: 24,
+    minWidth: 24,
+    minHeight: 24,
     borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',

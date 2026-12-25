@@ -1,13 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export type BadgeVariant = 'primary' | 'success' | 'warning' | 'error';
 
@@ -26,26 +21,25 @@ export const Badge: React.FC<BadgeProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   const backgroundColor =
     variant === 'primary'
       ? theme.colors.primary
       : variant === 'success'
-      ? theme.colors.success
-      : variant === 'warning'
-      ? theme.colors.warning
-      : theme.colors.error;
+        ? theme.colors.success
+        : variant === 'warning'
+          ? theme.colors.warning
+          : theme.colors.error;
 
   const textColor =
     variant === 'primary'
       ? theme.colors.onPrimary
       : variant === 'success'
-      ? theme.colors.onSuccess
-      : variant === 'warning'
-      ? theme.colors.onWarning
-      : theme.colors.onError;
+        ? theme.colors.onSuccess
+        : variant === 'warning'
+          ? theme.colors.onWarning
+          : theme.colors.onError;
 
   return (
     <View
@@ -59,14 +53,14 @@ export const Badge: React.FC<BadgeProps> = ({
         },
         style,
       ]}
+      accessible
       accessibilityRole="text"
       accessibilityLabel={accessibilityLabel ?? text}
     >
       <Text
         style={[
-          styles.text,
+          theme.typography.caption,
           {
-            fontSize: theme.typography.caption.fontSize,
             fontWeight: theme.typography.headline.fontWeight,
             color: textColor,
           },
@@ -82,5 +76,4 @@ const styles = StyleSheet.create({
   container: {
     alignSelf: 'flex-start',
   },
-  text: {},
 });

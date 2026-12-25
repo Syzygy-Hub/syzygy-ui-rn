@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface CardViewProps {
   children: React.ReactNode;
@@ -16,8 +17,7 @@ export const CardView: React.FC<CardViewProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <View

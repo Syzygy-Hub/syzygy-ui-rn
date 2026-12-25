@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface FlowLayoutProps {
   spacing?: number;
@@ -16,8 +17,7 @@ export const FlowLayout: React.FC<FlowLayoutProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
   const gap = gapProp ?? theme.spacing.xs;
   const items = React.Children.toArray(children);
 

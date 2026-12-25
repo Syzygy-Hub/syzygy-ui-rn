@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export type InlineAlertVariant = 'info' | 'success' | 'warning' | 'error';
 
@@ -18,26 +19,25 @@ export const InlineAlert: React.FC<InlineAlertProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   const backgroundColor =
     variant === 'success'
       ? theme.colors.successMuted
       : variant === 'warning'
-      ? theme.colors.warningMuted
-      : variant === 'error'
-      ? theme.colors.destructiveMuted
-      : theme.colors.primaryMuted;
+        ? theme.colors.warningMuted
+        : variant === 'error'
+          ? theme.colors.destructiveMuted
+          : theme.colors.primaryMuted;
 
   const textColor =
     variant === 'success'
       ? theme.colors.success
       : variant === 'warning'
-      ? theme.colors.warning
-      : variant === 'error'
-      ? theme.colors.error
-      : theme.colors.primary;
+        ? theme.colors.warning
+        : variant === 'error'
+          ? theme.colors.error
+          : theme.colors.primary;
 
   return (
     <View
@@ -51,6 +51,7 @@ export const InlineAlert: React.FC<InlineAlertProps> = ({
         },
         style,
       ]}
+      accessible
       accessibilityRole="alert"
       accessibilityLabel={message}
     >

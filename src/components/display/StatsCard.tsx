@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export type StatsCardTrend = 'up' | 'down' | 'neutral';
 
@@ -22,15 +23,15 @@ export const StatsCard: React.FC<StatsCardProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
 
   const trendColor =
     trend === 'up'
       ? theme.colors.success
       : trend === 'down'
-      ? theme.colors.error
-      : theme.colors.textSecondary;
+        ? theme.colors.error
+        : theme.colors.textSecondary;
   const trendGlyph = trend === 'up' ? '▲' : trend === 'down' ? '▼' : '●';
 
   return (
@@ -45,7 +46,14 @@ export const StatsCard: React.FC<StatsCardProps> = ({
         },
         style,
       ]}
-      accessibilityLabel={`${label}: ${value}`}
+      accessible
+      accessibilityLabel={[
+        `${label}: ${value}`,
+        trend === 'up' ? strings.trendUp : trend === 'down' ? strings.trendDown : null,
+        trend ? trendValue : null,
+      ]
+        .filter(Boolean)
+        .join(', ')}
     >
       <Text
         style={[

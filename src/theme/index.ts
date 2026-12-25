@@ -4,5 +4,6 @@ export * from './SyzygyTypography';
 export * from './SyzygySpacing';
 export * from './SyzygyElevation';
 export * from './SyzygyAnimation';
+export * from './SyzygyStrings';
 export * from './SyzygyTheme';
 export * from './SyzygyThemeProvider';

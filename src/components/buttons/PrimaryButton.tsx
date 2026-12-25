@@ -1,81 +1,19 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  ViewStyle,
-} from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
-export interface PrimaryButtonProps {
-  title: string;
-  onPress: () => void;
-  disabled?: boolean;
-  loading?: boolean;
-  style?: StyleProp<ViewStyle>;
-  accessibilityLabel?: string;
-  theme?: SyzygyTheme;
-}
+import { ButtonBase, ButtonBaseProps } from './ButtonBase';
 
-export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
-  title,
-  onPress,
-  disabled = false,
-  loading = false,
-  style,
-  accessibilityLabel,
-  theme: themeProp,
-}) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const isDisabled = disabled || loading;
+export type PrimaryButtonProps = ButtonBaseProps;
 
+export const PrimaryButton: React.FC<PrimaryButtonProps> = (props) => {
+  const theme = useTheme(props.theme);
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={isDisabled}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? title}
-      accessibilityState={{ disabled: isDisabled, busy: loading }}
-      style={[
-        styles.base,
-        {
-          paddingHorizontal: theme.spacing.md,
-          paddingVertical: theme.spacing.sm,
-          borderRadius: theme.radius.md,
-          backgroundColor: isDisabled ? theme.colors.disabled : theme.colors.primary,
-        },
-        style,
-      ]}
-    >
-      {loading ? (
-        <ActivityIndicator color={theme.colors.onPrimary} />
-      ) : (
-        <Text
-          style={[
-            styles.text,
-            {
-              fontSize: theme.typography.callout.fontSize,
-              fontWeight: theme.typography.headline.fontWeight,
-              color: isDisabled ? theme.colors.textDisabled : theme.colors.onPrimary,
-            },
-          ]}
-        >
-          {title}
-        </Text>
-      )}
-    </TouchableOpacity>
+    <ButtonBase
+      {...props}
+      theme={theme}
+      background={theme.colors.primary}
+      foreground={theme.colors.onPrimary}
+    />
   );
 };
-
-const styles = StyleSheet.create({
-  base: {
-    minHeight: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  text: {},
-});

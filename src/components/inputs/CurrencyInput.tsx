@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  TextInput as RNTextInput,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, TextInput as RNTextInput, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import {
+  currencyFractionDigits,
+  decimalSeparator,
+  parseCurrencyInput,
+} from '../../utils/inputParsers';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface CurrencyInputProps {
   value: number | null;
+  /** Called with `null` when the field has no amount. */
   onValueChange: (value: number | null) => void;
   currency?: string;
   locale?: string;
@@ -18,14 +19,6 @@ export interface CurrencyInputProps {
   accessibilityLabel?: string;
   theme?: SyzygyTheme;
 }
-
-const parseRawNumber = (text: string): number | null => {
-  const cleaned = text.replace(/[^0-9.,-]/g, '');
-  if (!cleaned) return null;
-  const normalized = cleaned.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
-  const parsed = parseFloat(normalized);
-  return Number.isNaN(parsed) ? null : parsed;
-};
 
 export const CurrencyInput: React.FC<CurrencyInputProps> = ({
   value,
@@ -36,28 +29,54 @@ export const CurrencyInput: React.FC<CurrencyInputProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const [isFocused, setIsFocused] = useState(false);
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
+  const options = { locale, currency };
+  const digits = currencyFractionDigits(currency);
+  const formatter = new Intl.NumberFormat(locale.replace('_', '-'), {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 
-  const formatter = new Intl.NumberFormat(locale, { style: 'currency', currency });
-  const displayValue = value == null ? '' : formatter.format(value);
-
-  const handleChangeText = (text: string) => {
-    onValueChange(parseRawNumber(text));
+  const editable = (amount: number | null) => {
+    if (amount == null) return '';
+    const plain = Number.isInteger(amount) ? String(amount) : amount.toFixed(digits);
+    return plain.replace('.', decimalSeparator(locale));
   };
+
+  const [isFocused, setIsFocused] = useState(false);
+  const [draft, setDraft] = useState({ seen: value, text: editable(value) });
+
+  // Follow outside changes of `value` without rewriting what the user is typing.
+  if (!Object.is(draft.seen, value)) {
+    const typed = parseCurrencyInput(draft.text, options).value;
+    setDraft({ seen: value, text: typed === value ? draft.text : editable(value) });
+  }
+
+  const handleChangeText = (input: string) => {
+    const result = parseCurrencyInput(input, options);
+    setDraft((previous) => ({ ...previous, text: result.text }));
+    onValueChange(result.value);
+  };
+
+  const formatted = value == null ? '' : formatter.format(value);
 
   return (
     <View style={style}>
       <RNTextInput
-        value={isFocused ? (value == null ? '' : String(value)) : displayValue}
+        value={isFocused ? draft.text : formatted}
         onChangeText={handleChangeText}
-        onFocus={() => setIsFocused(true)}
+        onFocus={() => {
+          setDraft({ seen: value, text: editable(value) });
+          setIsFocused(true);
+        }}
         onBlur={() => setIsFocused(false)}
-        keyboardType="decimal-pad"
+        keyboardType={digits === 0 ? 'number-pad' : 'decimal-pad'}
         placeholder={formatter.format(0)}
         placeholderTextColor={theme.colors.textSecondary}
-        accessibilityLabel={accessibilityLabel ?? 'Currency amount'}
+        accessibilityLabel={accessibilityLabel ?? strings.currencyAmount}
         style={[
           styles.input,
           {
@@ -76,7 +95,7 @@ export const CurrencyInput: React.FC<CurrencyInputProps> = ({
 
 const styles = StyleSheet.create({
   input: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     borderWidth: 1,
   },
 });

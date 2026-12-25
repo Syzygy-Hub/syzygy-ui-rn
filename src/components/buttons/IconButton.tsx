@@ -1,12 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  TouchableOpacity,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface IconButtonProps {
   icon: React.ReactNode;
@@ -25,8 +21,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <TouchableOpacity
@@ -40,8 +35,9 @@ export const IconButton: React.FC<IconButtonProps> = ({
         {
           borderRadius: theme.radius.full,
           padding: theme.spacing.xs,
-          backgroundColor: disabled ? theme.colors.disabled : theme.colors.surfaceSecondary,
+          backgroundColor: theme.colors.surfaceTertiary,
         },
+        disabled ? styles.disabled : null,
         style,
       ]}
     >
@@ -52,9 +48,12 @@ export const IconButton: React.FC<IconButtonProps> = ({
 
 const styles = StyleSheet.create({
   base: {
-    width: 44,
-    height: 44,
+    width: MIN_TOUCH,
+    height: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  disabled: {
+    opacity: 0.5,
   },
 });

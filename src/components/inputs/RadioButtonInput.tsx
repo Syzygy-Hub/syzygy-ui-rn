@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface RadioButtonInputProps {
   label: string;
@@ -27,14 +21,13 @@ export const RadioButtonInput: React.FC<RadioButtonInputProps> = ({
   accessibilityLabel,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <TouchableOpacity
       onPress={onPress}
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, checked: selected }}
       accessibilityLabel={accessibilityLabel ?? label}
       style={[styles.container, style]}
     >
@@ -50,6 +43,7 @@ export const RadioButtonInput: React.FC<RadioButtonInputProps> = ({
       </View>
       <Text
         style={[
+          theme.typography.callout,
           styles.label,
           { marginLeft: theme.spacing.sm, color: theme.colors.textPrimary },
         ]}
@@ -62,7 +56,7 @@ export const RadioButtonInput: React.FC<RadioButtonInputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -79,5 +73,7 @@ const styles = StyleSheet.create({
     height: 12,
     borderRadius: 6,
   },
-  label: {},
+  label: {
+    flexShrink: 1,
+  },
 });

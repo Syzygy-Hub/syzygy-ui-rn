@@ -9,7 +9,8 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface TextAreaProps extends Omit<RNTextInputProps, 'style' | 'multiline'> {
   label: string;
@@ -32,8 +33,7 @@ export const TextArea: React.FC<TextAreaProps> = ({
   theme: themeProp,
   ...rest
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
   const hasError = Boolean(error);
   // Use body lineHeight (22) for min/maxHeight calculation
   const lineHeight = theme.typography.body.lineHeight ?? 22;
@@ -56,6 +56,7 @@ export const TextArea: React.FC<TextAreaProps> = ({
       </Text>
       <RNTextInput
         accessibilityLabel={accessibilityLabel ?? label}
+        accessibilityHint={error}
         placeholderTextColor={theme.colors.textSecondary}
         multiline
         numberOfLines={minLines}

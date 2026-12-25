@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 import { DividerLine } from '../display/DividerLine';
 
 export interface LabeledDividerProps {
@@ -17,8 +18,7 @@ export const LabeledDivider: React.FC<LabeledDividerProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   const leadingFlex = alignment === 'leading' ? 1 : alignment === 'trailing' ? 4 : 1;
   const trailingFlex = alignment === 'trailing' ? 1 : alignment === 'leading' ? 4 : 1;
@@ -28,9 +28,9 @@ export const LabeledDivider: React.FC<LabeledDividerProps> = ({
       <DividerLine style={{ flex: leadingFlex }} theme={theme} />
       <Text
         style={[
+          theme.typography.footnote,
           styles.label,
           {
-            fontSize: theme.typography.footnote.fontSize,
             marginHorizontal: theme.spacing.sm,
             color: theme.colors.textSecondary,
           },
@@ -48,5 +48,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  label: {},
+  label: {
+    flexShrink: 1,
+  },
 });

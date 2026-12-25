@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface AppBarProps {
   title: string;
@@ -18,8 +19,7 @@ export const AppBar: React.FC<AppBarProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <View
@@ -32,10 +32,10 @@ export const AppBar: React.FC<AppBarProps> = ({
         },
         style,
       ]}
-      accessibilityRole="header"
     >
       <View style={styles.side}>{leading}</View>
       <Text
+        accessibilityRole="header"
         style={[
           styles.title,
           {
@@ -54,17 +54,19 @@ export const AppBar: React.FC<AppBarProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   side: {
-    minWidth: 44,
+    minWidth: MIN_TOUCH,
   },
   trailing: {
     alignItems: 'flex-end',
   },
-  title: {},
+  title: {
+    flexShrink: 1,
+  },
 });

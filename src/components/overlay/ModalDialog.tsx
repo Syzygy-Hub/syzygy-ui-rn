@@ -1,7 +1,10 @@
 import React from 'react';
-import { Modal, Pressable, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useReduceMotion, useTheme } from '../../utils/platform';
+
+import { Scrim } from './Scrim';
 
 export interface ModalDialogProps {
   visible: boolean;
@@ -16,44 +19,45 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
   children,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const reduceMotion = useReduceMotion();
 
   return (
     <Modal
       visible={visible}
       transparent
-      animationType="fade"
+      animationType={reduceMotion ? 'none' : 'fade'}
       onRequestClose={onDismiss}
-      accessibilityViewIsModal={true}
     >
-      <Pressable
-        style={[styles.backdrop, {
-          backgroundColor: theme.colors.overlay,
-          opacity: theme.colors.overlayAlpha,
-          padding: theme.spacing.lg,
-        }]}
-        onPress={onDismiss}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={[styles.frame, { padding: theme.spacing.lg }]}
       >
-        <Pressable
+        <Scrim theme={theme} onPress={onDismiss} />
+        <View
+          testID="syzygy-dialog"
+          accessibilityViewIsModal
+          onAccessibilityEscape={onDismiss}
           style={[
             styles.card,
-            {
-              borderRadius: theme.radius.lg,
-              padding: theme.spacing.lg,
-              backgroundColor: theme.colors.surface,
-            },
+            { borderRadius: theme.radius.lg, backgroundColor: theme.colors.surface },
           ]}
         >
-          {children}
-        </Pressable>
-      </Pressable>
+          <ScrollView
+            bounces={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ padding: theme.spacing.lg }}
+          >
+            {children}
+          </ScrollView>
+        </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  backdrop: {
+  frame: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -61,5 +65,6 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 400,
+    maxHeight: '90%',
   },
 });

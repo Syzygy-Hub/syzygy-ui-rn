@@ -1,17 +1,9 @@
 import React, { useState } from 'react';
-import {
-  FlatList,
-  Modal,
-  Pressable,
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
+import { OptionSheet } from '../overlay/OptionSheet';
 
 export interface DropdownProps<T> {
   label: string;
@@ -19,6 +11,9 @@ export interface DropdownProps<T> {
   options: T[];
   onSelectionChange: (option: T) => void;
   optionTitle: (option: T) => string;
+  /** Adds a case-insensitive filter field above the options. */
+  searchable?: boolean;
+  searchPlaceholder?: string;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   theme?: SyzygyTheme;
@@ -30,24 +25,21 @@ export function Dropdown<T>({
   options,
   onSelectionChange,
   optionTitle,
+  searchable,
+  searchPlaceholder,
   style,
   accessibilityLabel,
   theme: themeProp,
 }: DropdownProps<T>) {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
   const [open, setOpen] = useState(false);
 
   return (
     <View style={style}>
       <Text
         style={[
-          styles.label,
-          {
-            fontSize: theme.typography.footnote.fontSize,
-            marginBottom: theme.spacing.xs,
-            color: theme.colors.textSecondary,
-          },
+          theme.typography.footnote,
+          { marginBottom: theme.spacing.xs, color: theme.colors.textSecondary },
         ]}
       >
         {label}
@@ -56,6 +48,8 @@ export function Dropdown<T>({
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? label}
+        accessibilityValue={{ text: optionTitle(selection) }}
+        accessibilityState={{ expanded: open }}
         style={[
           styles.trigger,
           {
@@ -66,61 +60,35 @@ export function Dropdown<T>({
           },
         ]}
       >
-        <Text style={{ color: theme.colors.textPrimary }}>{optionTitle(selection)}</Text>
+        <Text style={[theme.typography.callout, styles.value, { color: theme.colors.textPrimary }]}>
+          {optionTitle(selection)}
+        </Text>
         <Text style={{ color: theme.colors.textSecondary }}>{'⌄'}</Text>
       </TouchableOpacity>
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable style={[styles.backdrop, { backgroundColor: `rgba(0,0,0,${theme.colors.overlayAlpha})` }]} onPress={() => setOpen(false)}>
-          <View
-            style={[
-              styles.sheet,
-              {
-                borderTopLeftRadius: theme.radius.lg,
-                borderTopRightRadius: theme.radius.lg,
-                backgroundColor: theme.colors.surface,
-              },
-            ]}
-          >
-            <FlatList
-              data={options}
-              keyExtractor={(item, index) => `${optionTitle(item)}-${index}`}
-              renderItem={({ item }) => (
-                <TouchableOpacity
-                  onPress={() => {
-                    onSelectionChange(item);
-                    setOpen(false);
-                  }}
-                  style={[styles.option, { paddingHorizontal: theme.spacing.md }]}
-                >
-                  <Text style={{ color: theme.colors.textPrimary }}>{optionTitle(item)}</Text>
-                </TouchableOpacity>
-              )}
-            />
-          </View>
-        </Pressable>
-      </Modal>
+      <OptionSheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        options={options}
+        optionTitle={optionTitle}
+        isSelected={(option) => option === selection}
+        onSelect={onSelectionChange}
+        searchable={searchable}
+        searchPlaceholder={searchPlaceholder}
+        theme={theme}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  label: {},
   trigger: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  backdrop: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  sheet: {
-    maxHeight: '60%',
-  },
-  option: {
-    minHeight: 44,
-    justifyContent: 'center',
+  value: {
+    flexShrink: 1,
   },
 });

@@ -1,7 +1,18 @@
 import React from 'react';
-import { Modal, Pressable, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import {
+  Modal,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useReduceMotion, useTheme } from '../../utils/platform';
+
+import { Scrim } from './Scrim';
 
 export interface ActionSheetAction {
   label: string;
@@ -22,71 +33,84 @@ export const ActionSheet: React.FC<ActionSheetProps> = ({
   actions,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const reduceMotion = useReduceMotion();
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={[styles.backdrop, { backgroundColor: theme.colors.overlay }]} onPress={onClose}>
-        <Pressable
+    <Modal
+      visible={visible}
+      transparent
+      animationType={reduceMotion ? 'none' : 'fade'}
+      onRequestClose={onClose}
+    >
+      <View style={styles.frame}>
+        <Scrim theme={theme} onPress={onClose} />
+        <View
+          accessibilityViewIsModal
+          onAccessibilityEscape={onClose}
           style={[
             styles.sheet,
             {
               borderTopLeftRadius: theme.radius.lg,
               borderTopRightRadius: theme.radius.lg,
-              paddingVertical: theme.spacing.xs,
+              paddingTop: theme.spacing.xs,
+              paddingBottom: Platform.OS === 'ios' ? theme.spacing.xl : theme.spacing.xs,
               backgroundColor: theme.colors.surface,
             },
           ]}
         >
-          {actions.map((action, index) => (
-            <TouchableOpacity
-              key={index}
-              onPress={() => {
-                onClose();
-                action.onPress();
-              }}
-              accessibilityRole="button"
-              accessibilityLabel={action.label}
-              style={[
-                styles.action,
-                { paddingHorizontal: theme.spacing.lg },
-                index > 0
-                  ? [styles.actionDivider, { borderTopColor: theme.colors.border }]
-                  : null,
-              ]}
-            >
-              <Text
+          <ScrollView bounces={false}>
+            {actions.map((action, index) => (
+              <TouchableOpacity
+                key={index}
+                onPress={() => {
+                  onClose();
+                  action.onPress();
+                }}
+                accessibilityRole="button"
+                accessibilityLabel={action.label}
                 style={[
-                  styles.actionText,
-                  {
-                    fontSize: theme.typography.callout.fontSize,
-                    color: action.isDestructive ? theme.colors.destructive : theme.colors.textPrimary,
-                  },
+                  styles.action,
+                  { paddingHorizontal: theme.spacing.lg },
+                  index > 0
+                    ? [styles.actionDivider, { borderTopColor: theme.colors.border }]
+                    : null,
                 ]}
               >
-                {action.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </Pressable>
-      </Pressable>
+                <Text
+                  style={[
+                    theme.typography.callout,
+                    {
+                      color: action.isDestructive
+                        ? theme.colors.destructive
+                        : theme.colors.textPrimary,
+                    },
+                  ]}
+                >
+                  {action.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+      </View>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  backdrop: {
+  frame: {
     flex: 1,
     justifyContent: 'flex-end',
   },
-  sheet: {},
+  sheet: {
+    maxHeight: '80%',
+  },
   action: {
-    minHeight: 48,
+    minHeight: MIN_TOUCH,
     justifyContent: 'center',
   },
   actionDivider: {
     borderTopWidth: 1,
   },
-  actionText: {},
 });

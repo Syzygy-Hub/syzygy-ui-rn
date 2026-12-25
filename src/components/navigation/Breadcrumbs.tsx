@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface BreadcrumbItem {
   label: string;
@@ -14,13 +15,8 @@ export interface BreadcrumbsProps {
   theme?: SyzygyTheme;
 }
 
-export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
-  items,
-  style,
-  theme: themeProp,
-}) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, style, theme: themeProp }) => {
+  const theme = useTheme(themeProp);
 
   return (
     <View style={[styles.container, style]}>
@@ -33,6 +29,8 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               disabled={isLast}
               accessibilityRole="button"
               accessibilityLabel={item.label}
+              accessibilityState={{ disabled: isLast }}
+              style={styles.link}
             >
               <Text
                 style={{
@@ -45,12 +43,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
             </TouchableOpacity>
             {!isLast ? (
               <Text
+                accessibilityElementsHidden
+                importantForAccessibility="no"
                 style={[
                   styles.separator,
                   {
                     marginHorizontal: theme.spacing.xs,
                     fontSize: theme.typography.footnote.fontSize,
-                    color: theme.colors.separator,
+                    color: theme.colors.textTertiary,
                   },
                 ]}
               >
@@ -75,4 +75,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   separator: {},
+  link: {
+    minHeight: MIN_TOUCH,
+    justifyContent: 'center',
+  },
 });

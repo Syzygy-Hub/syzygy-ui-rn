@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface QuantityStepperProps {
   value: number;
@@ -22,8 +23,8 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const atMin = value <= minimumValue;
   const atMax = value >= maximumValue;
 
@@ -37,13 +38,13 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
         },
         style,
       ]}
-      accessibilityLabel={`Quantity: ${value}`}
     >
       <TouchableOpacity
         onPress={() => onValueChange(Math.max(minimumValue, value - step))}
         disabled={atMin}
         accessibilityRole="button"
-        accessibilityLabel="Decrease"
+        accessibilityLabel={strings.decrease}
+        accessibilityState={{ disabled: atMin }}
         style={[styles.button, { paddingHorizontal: theme.spacing.xs }]}
       >
         <Text
@@ -51,7 +52,7 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
             styles.stepperGlyph,
             {
               fontWeight: theme.typography.display.fontWeight,
-              color: atMin ? theme.colors.textDisabled : theme.colors.primary,
+              color: atMin ? theme.colors.textTertiary : theme.colors.primary,
             },
           ]}
         >
@@ -59,6 +60,8 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
         </Text>
       </TouchableOpacity>
       <Text
+        accessibilityLabel={strings.quantity(value)}
+        accessibilityLiveRegion="polite"
         style={[
           styles.valueText,
           {
@@ -73,7 +76,8 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
         onPress={() => onValueChange(Math.min(maximumValue, value + step))}
         disabled={atMax}
         accessibilityRole="button"
-        accessibilityLabel="Increase"
+        accessibilityLabel={strings.increase}
+        accessibilityState={{ disabled: atMax }}
         style={[styles.button, { paddingHorizontal: theme.spacing.xs }]}
       >
         <Text
@@ -81,7 +85,7 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
             styles.stepperGlyph,
             {
               fontWeight: theme.typography.display.fontWeight,
-              color: atMax ? theme.colors.textDisabled : theme.colors.primary,
+              color: atMax ? theme.colors.textTertiary : theme.colors.primary,
             },
           ]}
         >
@@ -100,8 +104,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   button: {
-    width: 44,
-    height: 44,
+    minWidth: MIN_TOUCH,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

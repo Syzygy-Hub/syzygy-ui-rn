@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface EmptyStateViewProps {
   icon?: React.ReactNode;
@@ -29,16 +23,21 @@ export const EmptyStateView: React.FC<EmptyStateViewProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
-    <View
-      style={[styles.container, { padding: theme.spacing.xl }, style]}
-      accessibilityRole="text"
-    >
-      {icon ? <View style={[styles.icon, { marginBottom: theme.spacing.md }]}>{icon}</View> : null}
+    <View style={[styles.container, { padding: theme.spacing.xl }, style]}>
+      {icon ? (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.icon, { marginBottom: theme.spacing.md }]}
+        >
+          {icon}
+        </View>
+      ) : null}
       <Text
+        accessibilityRole="header"
         style={[
           styles.title,
           {
@@ -110,7 +109,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   cta: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     justifyContent: 'center',
   },
   ctaText: {

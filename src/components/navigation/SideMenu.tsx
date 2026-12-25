@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Modal, Pressable, StyleSheet } from 'react-native';
+import { Animated, Modal, StyleSheet } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useReduceMotion, useTheme } from '../../utils/platform';
+import { Scrim } from '../overlay/Scrim';
 
 export interface SideMenuProps {
   isOpen: boolean;
@@ -18,56 +20,52 @@ export const SideMenu: React.FC<SideMenuProps> = ({
   width = 280,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const reduceMotion = useReduceMotion();
   const translateX = useRef(new Animated.Value(-width)).current;
 
   useEffect(() => {
     Animated.timing(translateX, {
       toValue: isOpen ? 0 : -width,
-      duration: 250,
+      duration: reduceMotion ? 0 : 250,
       useNativeDriver: true,
     }).start();
-  }, [isOpen, width, translateX]);
+  }, [isOpen, width, reduceMotion, translateX]);
 
   return (
     <Modal
       visible={isOpen}
       transparent
-      animationType="fade"
+      animationType={reduceMotion ? 'none' : 'fade'}
       onRequestClose={onClose}
-      accessibilityViewIsModal={true}
     >
-      <Pressable
-        style={[styles.backdrop, { backgroundColor: theme.colors.overlay }]}
-        onPress={onClose}
+      <Scrim theme={theme} onPress={onClose} />
+      <Animated.View
+        accessibilityViewIsModal
+        onAccessibilityEscape={onClose}
+        style={[
+          styles.panel,
+          {
+            width,
+            padding: theme.spacing.md,
+            paddingTop: theme.spacing.xxl,
+            backgroundColor: theme.colors.surface,
+            transform: [{ translateX }],
+          },
+        ]}
       >
-        <Animated.View
-          style={[
-            styles.panel,
-            {
-              width,
-              padding: theme.spacing.md,
-              backgroundColor: theme.colors.surface,
-              transform: [{ translateX }],
-            },
-          ]}
-        >
-          {children}
-        </Animated.View>
-      </Pressable>
+        {children}
+      </Animated.View>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-  },
   panel: {
     position: 'absolute',
     top: 0,
     left: 0,
     bottom: 0,
+    maxWidth: '85%',
   },
 });

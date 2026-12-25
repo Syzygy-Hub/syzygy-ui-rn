@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleProp, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useReduceMotion, useTheme } from '../../utils/platform';
 
 export type SkeletonShape = 'rectangle' | 'circle';
 
@@ -22,33 +23,37 @@ export const SkeletonView: React.FC<SkeletonViewProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
-  const opacity = useRef(new Animated.Value(0.3)).current;
+  const theme = useTheme(themeProp);
+  const reduceMotion = useReduceMotion();
+  const opacity = useRef(new Animated.Value(0.5)).current;
 
   useEffect(() => {
+    if (reduceMotion) {
+      opacity.setValue(1);
+      return undefined;
+    }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(opacity, { toValue: 0.7, duration: 700, useNativeDriver: true }),
-        Animated.timing(opacity, { toValue: 0.3, duration: 700, useNativeDriver: true }),
-      ])
+        Animated.timing(opacity, { toValue: 1, duration: 700, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0.5, duration: 700, useNativeDriver: true }),
+      ]),
     );
     loop.start();
     return () => loop.stop();
-  }, [opacity]);
+  }, [opacity, reduceMotion]);
 
-  const resolvedRadius = shape === 'circle' ? height / 2 : borderRadius ?? theme.radius.sm;
+  const resolvedRadius = shape === 'circle' ? height / 2 : (borderRadius ?? theme.radius.sm);
 
   return (
     <Animated.View
       accessibilityElementsHidden
-      importantForAccessibility="no"
+      importantForAccessibility="no-hide-descendants"
       style={[
         {
           width: shape === 'circle' ? height : width,
           height,
           borderRadius: resolvedRadius,
-          backgroundColor: theme.colors.surfaceSecondary,
+          backgroundColor: theme.colors.surfaceTertiary,
           opacity,
         },
         style,

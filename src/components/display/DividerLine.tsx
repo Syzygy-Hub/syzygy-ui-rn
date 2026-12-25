@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface DividerLineProps {
   style?: StyleProp<ViewStyle>;
@@ -10,13 +11,12 @@ export interface DividerLineProps {
 
 /** A hairline horizontal rule. */
 export const DividerLine: React.FC<DividerLineProps> = ({ style, theme: themeProp }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   return (
     <View
       accessibilityElementsHidden
-      importantForAccessibility="no"
+      importantForAccessibility="no-hide-descendants"
       style={[styles.line, { backgroundColor: theme.colors.border }, style]}
     />
   );

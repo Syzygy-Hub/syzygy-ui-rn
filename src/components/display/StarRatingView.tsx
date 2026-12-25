@@ -1,11 +1,13 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface StarRatingViewProps {
   rating: number;
   maxRating?: number;
+  /** Makes the stars tappable. Without it the rating is read-only. */
   onRatingChanged?: (rating: number) => void;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
@@ -18,14 +20,15 @@ export const StarRatingView: React.FC<StarRatingViewProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
+  const strings = useSyzygyStrings();
   const stars = Array.from({ length: maxRating }, (_, i) => i + 1);
 
   return (
     <View
       style={[styles.container, style]}
-      accessibilityLabel={`Rating: ${rating} out of ${maxRating} stars`}
+      accessible={!onRatingChanged}
+      accessibilityLabel={strings.ratingOutOf(rating, maxRating)}
     >
       {stars.map((star) => {
         const filled = star <= rating;
@@ -44,7 +47,8 @@ export const StarRatingView: React.FC<StarRatingViewProps> = ({
             key={star}
             onPress={() => onRatingChanged(star)}
             accessibilityRole="button"
-            accessibilityLabel={`${star} star${star === 1 ? '' : 's'}`}
+            accessibilityState={{ selected: star === rating }}
+            accessibilityLabel={strings.stars(star)}
             style={styles.star}
           >
             <Text style={[styles.starText, { color }]}>{glyph}</Text>
@@ -60,12 +64,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   star: {
-    minWidth: 44,
-    minHeight: 44,
+    minWidth: MIN_TOUCH,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },
   starText: {
-    fontSize: 20, // Hardcoded: star glyph size, not a typography token
+    fontSize: 20,
   },
 });

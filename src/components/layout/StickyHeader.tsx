@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
 import { SyzygyTheme } from '../../theme';
+import { useTheme } from '../../utils/platform';
 
 export interface StickyHeaderProps {
   header: React.ReactNode;
@@ -14,13 +15,14 @@ export const StickyHeader: React.FC<StickyHeaderProps> = ({
   header,
   children,
   style,
-  // theme prop accepted but layout component does not consume it
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  theme: _theme,
+  theme: themeProp,
 }) => {
+  const theme = useTheme(themeProp);
+
   return (
     <ScrollView style={[styles.flex, style]} stickyHeaderIndices={[0]}>
-      <View>{header}</View>
+      {/* Opaque, so content does not show through the stuck header. */}
+      <View style={{ backgroundColor: theme.colors.background }}>{header}</View>
       {children}
     </ScrollView>
   );

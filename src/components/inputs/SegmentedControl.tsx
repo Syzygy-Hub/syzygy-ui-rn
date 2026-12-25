@@ -1,27 +1,41 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
-export interface SegmentedControlProps<T> {
+interface SegmentedControlBaseProps<T> {
   options: T[];
-  selection: T;
-  onSelectionChange: (option: T) => void;
   optionTitle: (option: T) => string;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
 }
 
-export function SegmentedControl<T>({
-  options,
-  selection,
-  onSelectionChange,
-  optionTitle,
-  style,
-  theme: themeProp,
-}: SegmentedControlProps<T>) {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+/** One selected option by default; `multiSelect` lets each option be toggled on its own. */
+export type SegmentedControlProps<T> = SegmentedControlBaseProps<T> &
+  (
+    | { multiSelect?: false; selection: T; onSelectionChange: (option: T) => void }
+    | { multiSelect: true; selection: T[]; onSelectionChange: (options: T[]) => void }
+  );
+
+export function SegmentedControl<T>(props: SegmentedControlProps<T>) {
+  const { options, optionTitle, style, theme: themeProp } = props;
+  const theme = useTheme(themeProp);
+
+  const isSelected = (option: T) =>
+    props.multiSelect ? props.selection.includes(option) : option === props.selection;
+
+  const press = (option: T) => {
+    if (!props.multiSelect) {
+      props.onSelectionChange(option);
+      return;
+    }
+    props.onSelectionChange(
+      isSelected(option)
+        ? props.selection.filter((other) => other !== option)
+        : [...props.selection, option],
+    );
+  };
 
   return (
     <View
@@ -36,13 +50,13 @@ export function SegmentedControl<T>({
       ]}
     >
       {options.map((option, index) => {
-        const selected = option === selection;
+        const selected = isSelected(option);
         return (
           <TouchableOpacity
             key={index}
-            onPress={() => onSelectionChange(option)}
-            accessibilityRole="button"
-            accessibilityState={{ selected }}
+            onPress={() => press(option)}
+            accessibilityRole={props.multiSelect ? 'checkbox' : 'button'}
+            accessibilityState={props.multiSelect ? { selected, checked: selected } : { selected }}
             accessibilityLabel={optionTitle(option)}
             style={[
               styles.segment,
@@ -76,7 +90,7 @@ const styles = StyleSheet.create({
   },
   segment: {
     flex: 1,
-    minHeight: 40,
+    minHeight: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
   },

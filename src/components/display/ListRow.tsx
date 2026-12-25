@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
-import { SyzygyTheme, useSyzygyTheme } from '../../theme';
+import { SyzygyTheme } from '../../theme';
+import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface ListRowProps {
   title: string;
@@ -29,8 +23,7 @@ export const ListRow: React.FC<ListRowProps> = ({
   style,
   theme: themeProp,
 }) => {
-  const { theme: contextTheme } = useSyzygyTheme();
-  const theme = themeProp ?? contextTheme;
+  const theme = useTheme(themeProp);
 
   const content = (
     <View
@@ -42,7 +35,6 @@ export const ListRow: React.FC<ListRowProps> = ({
         },
         style,
       ]}
-      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
     >
       {leading}
       <View style={[styles.textContainer, { marginLeft: theme.spacing.sm }]}>
@@ -77,7 +69,11 @@ export const ListRow: React.FC<ListRowProps> = ({
 
   if (onPress) {
     return (
-      <TouchableOpacity onPress={onPress} accessibilityRole="button">
+      <TouchableOpacity
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
+      >
         {content}
       </TouchableOpacity>
     );
@@ -87,7 +83,7 @@ export const ListRow: React.FC<ListRowProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 44,
+    minHeight: MIN_TOUCH,
     flexDirection: 'row',
     alignItems: 'center',
   },
