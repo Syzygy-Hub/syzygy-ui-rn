@@ -328,4 +328,4 @@ Follow semver: `{major}.{minor}.{patch}`
 | `npm run reinstall` | Clean and reinstall all dependencies |
 
 ## License
-MIT
+MIT. Copyright (c) 2026 [Ayush Kumar Sethi](https://github.com/aks5686).

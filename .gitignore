@@ -149,3 +149,11 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Editor, platform and build output
+.idea/
+local.properties
+.swiftpm/
+xcuserdata/
+build/
+.gradle/
