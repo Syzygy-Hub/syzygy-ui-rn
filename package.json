@@ -4,7 +4,7 @@
   "description": "Production-ready React Native component library with design tokens, Dark Mode, and zero third-party dependencies",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "author": "Ayush Kumar Sethi <aks5686@gmail.com> (https://github.com/aks5686)",
+  "author": "Ayush Kumar Sethi (https://github.com/aks5686)",
   "license": "MIT",
   "repository": {
     "type": "git",
