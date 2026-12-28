@@ -3,8 +3,9 @@ import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native
 
 import { SyzygyTheme } from '../../theme';
 import { MIN_TOUCH, useTheme } from '../../utils/platform';
+import { TrackingProps, withTracking } from '../../utils/tracking';
 
-export interface IconButtonProps {
+export interface IconButtonProps extends TrackingProps {
   icon: React.ReactNode;
   onPress: () => void;
   disabled?: boolean;
@@ -20,12 +21,15 @@ export const IconButton: React.FC<IconButtonProps> = ({
   style,
   accessibilityLabel,
   theme: themeProp,
+  trackingName,
+  logger,
+  analytics,
 }) => {
   const theme = useTheme(themeProp);
 
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={withTracking(onPress, { trackingName, logger, analytics })}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}

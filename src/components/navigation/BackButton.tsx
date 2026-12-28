@@ -3,8 +3,9 @@ import { StyleProp, StyleSheet, Text, TouchableOpacity, ViewStyle } from 'react-
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
 import { MIN_TOUCH, useTheme } from '../../utils/platform';
+import { TrackingProps, withTracking } from '../../utils/tracking';
 
-export interface BackButtonProps {
+export interface BackButtonProps extends TrackingProps {
   onPress: () => void;
   label?: string;
   style?: StyleProp<ViewStyle>;
@@ -18,6 +19,9 @@ export const BackButton: React.FC<BackButtonProps> = ({
   style,
   accessibilityLabel,
   theme: themeProp,
+  trackingName,
+  logger,
+  analytics,
 }) => {
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
@@ -25,7 +29,7 @@ export const BackButton: React.FC<BackButtonProps> = ({
 
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={withTracking(onPress, { trackingName, logger, analytics })}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       style={[

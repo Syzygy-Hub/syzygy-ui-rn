@@ -13,14 +13,14 @@ export interface ErrorStateViewProps {
   theme?: SyzygyTheme;
 }
 
-export const ErrorStateView: React.FC<ErrorStateViewProps> = ({
-  title,
-  subtitle,
-  retryLabel,
-  onRetryPress,
-  style,
-  theme: themeProp,
-}) => {
+export const ErrorStateView: React.FC<ErrorStateViewProps> = (props) => (
+  <ErrorStateLayout {...props} />
+);
+
+/** The layout of `ErrorStateView`; without `onRetryPress` there is no button. Not exported. */
+export const ErrorStateLayout: React.FC<
+  Omit<ErrorStateViewProps, 'onRetryPress'> & { onRetryPress?: () => void }
+> = ({ title, subtitle, retryLabel, onRetryPress, style, theme: themeProp }) => {
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
   const retryText = retryLabel ?? strings.retry;
@@ -62,29 +62,31 @@ export const ErrorStateView: React.FC<ErrorStateViewProps> = ({
           {subtitle}
         </Text>
       ) : null}
-      <TouchableOpacity
-        onPress={onRetryPress}
-        accessibilityRole="button"
-        accessibilityLabel={retryText}
-        style={[
-          styles.cta,
-          {
-            paddingHorizontal: theme.spacing.lg,
-            borderRadius: theme.radius.md,
-            marginTop: theme.spacing.md,
-            backgroundColor: theme.colors.primary,
-          },
-        ]}
-      >
-        <Text
-          style={{
-            fontWeight: theme.typography.headline.fontWeight,
-            color: theme.colors.onPrimary,
-          }}
+      {onRetryPress ? (
+        <TouchableOpacity
+          onPress={onRetryPress}
+          accessibilityRole="button"
+          accessibilityLabel={retryText}
+          style={[
+            styles.cta,
+            {
+              paddingHorizontal: theme.spacing.lg,
+              borderRadius: theme.radius.md,
+              marginTop: theme.spacing.md,
+              backgroundColor: theme.colors.primary,
+            },
+          ]}
         >
-          {retryText}
-        </Text>
-      </TouchableOpacity>
+          <Text
+            style={{
+              fontWeight: theme.typography.headline.fontWeight,
+              color: theme.colors.onPrimary,
+            }}
+          >
+            {retryText}
+          </Text>
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };

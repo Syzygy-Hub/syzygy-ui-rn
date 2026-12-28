@@ -2,7 +2,7 @@
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![npm](https://img.shields.io/npm/v/syzygy-ui-rn?label=npm&color=2F6FED)](https://www.npmjs.com/package/syzygy-ui-rn)
-[![Version](https://img.shields.io/badge/version-3.5.0-2F6FED)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.5.7-2F6FED)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/Platform-iOS%20%7C%20Android%20%7C%20Web-lightgrey)](https://reactnative.dev)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/Syzygy-Hub/syzygy-ui-rn/actions/workflows/ci.yml/badge.svg)](https://github.com/Syzygy-Hub/syzygy-ui-rn/actions/workflows/ci.yml)
@@ -14,11 +14,11 @@
 
 The cross-platform design system layer of the Syzygy ecosystem — providing SyzygyTheme, runtime theme switching, and UI components across iOS, Android, React Native and Flutter.
 
-Production-ready React Native component library with design tokens, Dark Mode, and zero third-party dependencies.
+Production-ready React Native component library with design tokens, Dark Mode, and no third-party dependencies.
 
 ## Role in the Syzygy Ecosystem
 
-`syzygy-ui-rn` is the design system layer. It has no runtime dependencies and is usable without adopting Foundation, Core, Services or AI.
+`syzygy-ui-rn` is the design system layer. Its only runtime dependency is `syzygy-foundation-rn` (contracts and primitives). It is usable without adopting Core, Services or AI.
 
 Full ecosystem architecture: [ecosystem-fragment.md](https://github.com/Syzygy-Hub/.github/blob/main/docs/ecosystem-fragment.md)
 
@@ -29,7 +29,7 @@ Full ecosystem architecture: [ecosystem-fragment.md](https://github.com/Syzygy-H
 
 ## Installation
 ```sh
-npm install syzygy-ui-rn@3.5.0
+npm install syzygy-ui-rn@3.5.7 syzygy-foundation-rn
 ```
 
 ## Theming
@@ -145,12 +145,12 @@ See `SyzygyStrings` for the full list.
 
 ## Components
 
-72 components across 9 categories, plus a set of `Animated`-driven transition helpers.
+77 components across 9 categories, plus a set of `Animated`-driven transition helpers.
 
 - **Buttons:** PrimaryButton, SecondaryButton, DestructiveButton, GhostButton, IconButton, FloatingActionButton (circular, elevated)
-- **Inputs:** TextInput, SecureInput, SearchInput (debounced, with clear button and `AbortSignal`), ToggleSwitch, CheckboxInput, RadioButtonInput, SliderInput, Dropdown (`searchable` adds a filter field), SegmentedControl (single- or multi-select via `multiSelect`), QuantityStepper, TextArea, OTPInput (system autofill and paste), TagInput (chips via `Chip`), DatePickerField, TimePickerField (field/trigger only — RN core has no built-in date/time picker; consumer is responsible for rendering the picker UI), FormField (label/error/helper wrapper), PasswordStrengthIndicator (live length + character-class heuristic), PhoneInput (tappable flag + dial-code prefix; exposes both formatted and raw-digits values; small real starter country list, overridable via `countries`), CurrencyInput (`Intl.NumberFormat` currency display, raw numeric value parsed back out)
-- **Display:** Avatar, DividerLine, Chip, ListRow, SectionHeader, LazyImageView, StarRatingView (tappable with `onRatingChanged`), CountBadge, AvatarGroup (overlapping stack with "+N" overflow), StatsCard (aka MetricCard; label + value + trend), PageControl (aka DotIndicator; read-only page-position dots, syncs with PagerView), Accordion (vertically stacked expandable sections; single-open by default, `allowMultipleOpen` for independent toggling), Timeline (aka ActivityFeed; connected dots/icons with title, subtitle, timestamp; `leading`/`trailing` alignment), ColorSwatch (circle/square color preview with optional label; `isSelected` border uses the `focus` token)
-- **Feedback:** LoadingView, EmptyStateView, ToastView, ProgressBar, PullToRefresh, ErrorStateView, SkeletonView (shape-aware shimmer placeholder), CircularProgress (determinate + indeterminate), InlineAlert (aka Banner; 4 variants using the `*Muted` tokens), Snackbar (auto-dismissing, optional action), NetworkStatusBanner (controlled/presentational — accepts `isOffline` rather than self-detecting; see cross-platform note below), ConfirmDialog (preset confirm/cancel modal built on ModalDialog; `isDestructive` tints the confirm button)
+- **Inputs:** TextInput, SecureInput, SearchInput (debounced, with clear button and `AbortSignal`), ToggleSwitch, CheckboxInput, RadioButtonInput, SliderInput, Dropdown (`searchable` adds a filter field), SegmentedControl (single- or multi-select via `multiSelect`), QuantityStepper, TextArea, OTPInput (system autofill and paste), TagInput (chips via `Chip`), DatePickerField, TimePickerField (field/trigger only — RN core has no built-in date/time picker; consumer is responsible for rendering the picker UI), FormField (label/error/helper wrapper; optional validation rules), PasswordStrengthIndicator (live length + character-class heuristic), PhoneInput (tappable flag + dial-code prefix; exposes both formatted and raw-digits values; small real starter country list, overridable via `countries`), CurrencyInput (`Intl.NumberFormat` currency display, raw numeric value parsed back out)
+- **Display:** Avatar, DividerLine, Chip, ListRow, SectionHeader, LazyImageView, FormattedDateText, PagedList, StarRatingView (tappable with `onRatingChanged`), CountBadge, AvatarGroup (overlapping stack with "+N" overflow), StatsCard (aka MetricCard; label + value + trend), PageControl (aka DotIndicator; read-only page-position dots, syncs with PagerView), Accordion (vertically stacked expandable sections; single-open by default, `allowMultipleOpen` for independent toggling), Timeline (aka ActivityFeed; connected dots/icons with title, subtitle, timestamp; `leading`/`trailing` alignment), ColorSwatch (circle/square color preview with optional label; `isSelected` border uses the `focus` token)
+- **Feedback:** LoadingView, EmptyStateView, ToastView, ProgressBar, PullToRefresh, ErrorStateView, SyzygyErrorStateView, LoadStateView, ConnectivityBanner, SkeletonView (shape-aware shimmer placeholder), CircularProgress (determinate + indeterminate), InlineAlert (aka Banner; 4 variants using the `*Muted` tokens), Snackbar (auto-dismissing, optional action), NetworkStatusBanner (controlled/presentational — accepts `isOffline` rather than self-detecting; see cross-platform note below), ConfirmDialog (preset confirm/cancel modal built on ModalDialog; `isDestructive` tints the confirm button)
 - **Overlay:** ModalDialog, BottomSheet, ActionSheet (bottom-anchored action list), Popover (anchored floating content), Tooltip (long-press label)
 - **Navigation:** BackButton, TabBar, AppBar, SideMenu (aka Drawer), FloatingTabBar (floating pill; `showLabels={false}` for icons only), StepIndicator (aka WizardSteps), Breadcrumbs — presentational only; this library has no navigation dependency, so wire `onPress`/`onSelectionChange` into your own navigator
 - **Cards:** CardView
@@ -161,6 +161,28 @@ See `SyzygyStrings` for the full list.
 **PagerView — placement note**: PagerView is a presentational paged-content component, not a navigation element. It has been moved from **Navigation** to **Layout** for that reason — wire its `onPageChange` output into your own navigator if you want navigation semantics.
 
 **NetworkStatusBanner**: React Native has no built-in connectivity API, so the banner is controlled — pass `isOffline` from your own network state (e.g. `@react-native-community/netinfo`).
+
+## Foundation state, forms and tracking
+
+Added in 3.5.7. Nothing is logged or tracked unless you pass a logger or analytics provider.
+
+```tsx
+<FormField label="Email" value={email} rules={[required, looksLikeEmail]} showErrors={submitted}>
+  <TextInput label="" accessibilityLabel="Email" value={email} onChangeText={setEmail} />
+</FormField>
+
+<LoadStateView state={profile} retry={load} content={(p) => <Profile value={p} />} />
+<ConnectivityBanner provider={connectivity} />
+<PagedList state={orders} loadNext={loadNext} retry={retry} row={(o) => <OrderRow order={o} />} />
+
+<PrimaryButton title="Save" onPress={save} trackingName="save_profile" analytics={analytics} />
+```
+
+- `LoadStateView` and `PagedList` take a Foundation `LoadState`; join pages with Foundation `appendPage`. `PagedList` scrolls by itself, so do not put it inside a `ScrollView`.
+- `SyzygyErrorStateView` offers Retry only for errors Foundation calls retryable.
+- `SyzygyDateFormatter` implements Foundation `DateFormatting`; set `locale` and `timeZone` if the device's are not wanted. Hermes has no relative-time formatter, so `relative` uses the `SyzygyStrings` text there.
+- `formatPhoneNumber(number, dialCode)` groups a number for reading; `PhoneInput` uses it while the field is not focused.
+- `LazyImageView` loads `http` and `https` addresses only and gives up after 15 seconds. It uses React Native's `Image`, so there is no size limit, and redirects are followed by the platform.
 
 ## Upgrading to 3.5.0
 

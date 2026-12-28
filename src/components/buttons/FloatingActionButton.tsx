@@ -3,8 +3,9 @@ import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
 import { useTheme } from '../../utils/platform';
+import { TrackingProps, withTracking } from '../../utils/tracking';
 
-export interface FloatingActionButtonProps {
+export interface FloatingActionButtonProps extends TrackingProps {
   icon: React.ReactNode;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
@@ -21,13 +22,16 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
   style,
   accessibilityLabel,
   theme: themeProp,
+  trackingName,
+  logger,
+  analytics,
 }) => {
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
 
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={withTracking(onPress, { trackingName, logger, analytics })}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? strings.action}
       style={[

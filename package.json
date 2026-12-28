@@ -1,7 +1,7 @@
 {
   "name": "syzygy-ui-rn",
-  "version": "3.5.0",
-  "description": "Production-ready React Native component library with design tokens, Dark Mode, and zero third-party dependencies",
+  "version": "3.5.7",
+  "description": "Production-ready React Native component library with design tokens, Dark Mode, and no third-party dependencies",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "author": "Ayush Kumar Sethi (https://github.com/aks5686)",
@@ -20,6 +20,9 @@
     "lint:fix": "eslint src --ext .ts,.tsx --fix",
     "typecheck": "tsc --noEmit",
     "prepare": "npm run build"
+  },
+  "dependencies": {
+    "syzygy-foundation-rn": "^3.5.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

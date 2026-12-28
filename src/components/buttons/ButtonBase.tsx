@@ -10,8 +10,9 @@ import {
 
 import { SyzygyTheme } from '../../theme';
 import { MIN_TOUCH } from '../../utils/platform';
+import { TrackingProps, withTracking } from '../../utils/tracking';
 
-export interface ButtonBaseProps {
+export interface ButtonBaseProps extends TrackingProps {
   title: string;
   onPress: () => void;
   disabled?: boolean;
@@ -40,6 +41,9 @@ export const ButtonBase: React.FC<Props> = ({
   background,
   foreground,
   borderColor,
+  trackingName,
+  logger,
+  analytics,
 }) => {
   const inactive = disabled || loading;
   // A disabled button is dimmed but its label stays readable.
@@ -48,7 +52,7 @@ export const ButtonBase: React.FC<Props> = ({
 
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={withTracking(onPress, { trackingName, logger, analytics })}
       disabled={inactive}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}

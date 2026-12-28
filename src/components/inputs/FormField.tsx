@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import type { ValidationRule } from 'syzygy-foundation-rn';
 
 import { SyzygyTheme } from '../../theme';
 import { useTheme } from '../../utils/platform';
+import { validationMessages } from '../../utils/validation';
 
 export interface FormFieldProps {
   label: string;
@@ -11,6 +13,15 @@ export interface FormFieldProps {
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
+  /** The field's current value, checked by `rules`. */
+  value?: unknown;
+  /**
+   * The first message of these rules is shown once `value` has changed (compared with
+   * `Object.is`), or at once when `showErrors` is set. `error` wins over them.
+   */
+  rules?: ReadonlyArray<ValidationRule<unknown>>;
+  /** Shows rule messages before the value has changed, for example after a submit. */
+  showErrors?: boolean;
 }
 
 export const FormField: React.FC<FormFieldProps> = ({
@@ -20,9 +31,20 @@ export const FormField: React.FC<FormFieldProps> = ({
   children,
   style,
   theme: themeProp,
+  value,
+  rules,
+  showErrors = false,
 }) => {
   const theme = useTheme(themeProp);
-  const hasError = Boolean(error);
+  const [initial] = useState(() => value);
+  const [changed, setChanged] = useState(false);
+  if (!changed && !Object.is(value, initial)) {
+    setChanged(true);
+  }
+  const ruleError =
+    rules && (changed || showErrors) ? validationMessages(value, rules)[0] : undefined;
+  const message = error || ruleError;
+  const hasError = Boolean(message);
 
   return (
     <View style={style}>
@@ -51,7 +73,7 @@ export const FormField: React.FC<FormFieldProps> = ({
             },
           ]}
         >
-          {error}
+          {message}
         </Text>
       ) : helperText ? (
         <Text
