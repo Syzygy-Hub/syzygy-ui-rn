@@ -50,10 +50,15 @@ export function PagedList<T>({
         setLastSeen(viewableItems.reduce((last, item) => Math.max(last, item.index ?? -1), -1)),
   );
 
+  // The list is not on screen, so what it showed before says nothing about the next one.
+  if (state.value === undefined && lastSeen !== -1) {
+    setLastSeen(-1);
+  }
+
   useEffect(() => {
     if (state.status === 'failed') asked.current = null;
     if (state.status !== 'loaded' || asked.current === state.value) return;
-    if (state.value.hasNextPage && lastSeen >= state.value.items.length - 1) {
+    if (state.value.hasNextPage && lastSeen === state.value.items.length - 1) {
       asked.current = state.value;
       loadNext();
     }

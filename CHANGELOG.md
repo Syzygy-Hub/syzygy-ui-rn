@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [3.5.7]
+## [3.5.7] - 2026-12-29
 
 ### Added
 - `validationMessages`; `FormField` takes `value`, `rules` and `showErrors`
@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `syzygy-foundation-rn` ^3.5.0 is a dependency again
 - `LazyImageView` loads only `http` and `https` addresses; other kinds (`file:`, `data:`, resource names) no longer load and show the fallback. A load that takes more than 15 seconds shows the fallback too
 - `PhoneInput` groups the number by the chosen country while it is not focused
+- `sanitizePhoneNumber`, and so `PhoneInput`, reads any Unicode decimal digit and reports it as ASCII, and keeps a full-width plus or a `+` behind `(` as `+`
 
 ---
 
@@ -232,7 +233,9 @@ This repo required no carry-over patch fixes for this release (PagerView's Displ
 
 - Initial release with TextInput character counter.
 
-[Unreleased]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/3.0.0...HEAD
+[Unreleased]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/3.5.7...HEAD
+[3.5.7]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/3.5.0...3.5.7
+[3.5.0]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/3.0.0...3.5.0
 [3.0.0]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/2.5.0...3.0.0
 [2.5.0]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/2.4.0...2.5.0
 [2.4.0]: https://github.com/Syzygy-Hub/syzygy-ui-rn/compare/2.3.0...2.4.0

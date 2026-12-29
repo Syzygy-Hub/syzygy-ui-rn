@@ -1,3 +1,5 @@
+import { startsWithPlus, toAsciiDigits } from './digits';
+
 const LONGEST: Record<string, number> = { '+1': 10, '+44': 10, '+91': 10 };
 
 /** E.164. */
@@ -24,14 +26,15 @@ const northAmerican = (digits: string): string => {
 };
 
 /**
- * Groups a phone number for reading, by the dial code of its country. A number that starts with
- * "+", or is too long for the country, is returned unchanged. No digit is ever dropped.
+ * Groups a phone number for reading, by the dial code of its country. Any Unicode decimal digit
+ * counts and is shown as ASCII. A number whose first character that is not white space or "(" is
+ * "+" (or the full-width plus), or that is too long for the country, is returned unchanged. Text
+ * with no digits gives "". No digit is ever dropped.
  */
 export const formatPhoneNumber = (number: string, dialCode: string): string => {
-  const digits = number.replace(/\D/g, '');
-  if (/^\s*[+＋]/.test(number) || digits.length > (LONGEST[dialCode] ?? LONGEST_OTHER)) {
-    return number;
-  }
+  if (startsWithPlus(number)) return number;
+  const digits = toAsciiDigits(number).replace(/\D/g, '');
+  if (digits.length > (LONGEST[dialCode] ?? LONGEST_OTHER)) return number;
   switch (dialCode) {
     case '+1':
       return northAmerican(digits);

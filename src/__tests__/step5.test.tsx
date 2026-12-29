@@ -28,6 +28,7 @@ import {
   FormattedDateText,
   FormField,
   formatPhoneNumber,
+  sanitizePhoneNumber,
   GhostButton,
   IconButton,
   LazyImageView,
@@ -41,7 +42,7 @@ import {
   SyzygyThemeProvider,
   validationMessages,
 } from '../index';
-import { imageHost } from '../utils/imageAddress';
+import { imageHost, isLoadableImageUri } from '../utils/imageAddress';
 
 import { render, texts, update } from './helpers';
 
@@ -111,6 +112,22 @@ describe('phone numbers', () => {
     expect(formatPhoneNumber('1234567890123456', '+49')).toBe('1234567890123456');
     expect(formatPhoneNumber('123456789012345', '+49').replace(/ /g, '')).toBe('123456789012345');
     expect(formatPhoneNumber('', '+1')).toBe('');
+  });
+
+  it('reads any Unicode decimal digit as ASCII, but not superscripts', () => {
+    expect(formatPhoneNumber('٩٨٧٦٥४३२१०', '+91')).toBe('98765 43210');
+    expect(formatPhoneNumber('５５５１２３𝟒𝟓𝟔𝟕', '+1')).toBe('(555) 123 - 4567');
+    expect(formatPhoneNumber('123²³', '+49')).toBe('123');
+    expect(sanitizePhoneNumber('＋٤٤ ²0')).toBe('+440');
+  });
+
+  it('keeps a number with "+" behind white space or "(", and gives "" without digits', () => {
+    for (const number of ['(+44) 7911 123456', ' ( ＋91 98765']) {
+      expect(formatPhoneNumber(number, '+44')).toBe(number);
+    }
+    expect(formatPhoneNumber('(abc) ²', '+1')).toBe('');
+    expect(formatPhoneNumber('+', '+44')).toBe('+');
+    expect(sanitizePhoneNumber('+')).toBe('+');
   });
 
   it('groups with the chosen country while the input is not focused', () => {
@@ -302,6 +319,28 @@ describe('PagedList', () => {
     expect(loadNext).toHaveBeenCalledTimes(2);
   });
 
+  it('after a reload, waits for the new list to show its last row, then asks again', () => {
+    const first = LoadState.loaded(page(1, 9));
+    const tree = render(list(first));
+    see(tree, 2);
+    expect(loadNext).toHaveBeenCalledTimes(1);
+    update(tree, list(LoadState.loading()));
+    update(tree, list(LoadState.loaded(page(1, 9))));
+    expect(loadNext).toHaveBeenCalledTimes(1);
+    see(tree, 2);
+    expect(loadNext).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not count a row seen beyond the end of a shorter reloaded list', () => {
+    const long = appendPage(LoadState.loaded(page(1, 9)), page(2, 9));
+    const tree = render(list(long));
+    see(tree, 5);
+    expect(loadNext).toHaveBeenCalledTimes(1);
+    update(tree, list(long.startLoading()));
+    update(tree, list(LoadState.loaded(page(1, 9))));
+    expect(loadNext).toHaveBeenCalledTimes(1);
+  });
+
   it('does not ask while loading, after a failure or on the last page', () => {
     const first = LoadState.loaded(page(1));
     const tree = render(list(first.startLoading()));
@@ -340,6 +379,8 @@ describe('tracking', () => {
     const logger = new MockLogger();
     const analytics = new SpyAnalyticsProvider();
     press(render(button({ logger, analytics })));
+    press(render(button({ logger, analytics, trackingName: '' })));
+    press(render(button({ logger, analytics, trackingName: '  ' })));
     expect(logger.entries).toHaveLength(0);
     expect(analytics.trackedEvents).toHaveLength(0);
 
@@ -424,7 +465,11 @@ describe('image loading', () => {
 
   it('finds the host', () => {
     expect(imageHost('https://a@b@h.test/p')).toBe('h.test');
-    expect(imageHost('http://[::1]:80/p')).toBe('[::1]');
+    expect(imageHost('http://[::1]:80/p')).toBe('::1');
+    for (const uri of ['http://@/a', 'https://:80/a', 'http://[]/a', ' https://h.test/a']) {
+      expect(isLoadableImageUri(uri)).toBe(false);
+    }
+    expect(isLoadableImageUri('http://[::1]/a')).toBe(true);
     expect(imageHost('file:///tmp/a')).toBe('');
     expect(imageHost('data:image/png;base64,AAAA')).toBe('');
   });

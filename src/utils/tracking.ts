@@ -2,7 +2,7 @@ import { AnalyticsProvider, createAnalyticsEvent, LoggerProtocol } from 'syzygy-
 
 /** Optional logging and tracking of a control. Nothing is recorded unless these are passed. */
 export interface TrackingProps {
-  /** Names the control in logs and analytics. Without it a tap records nothing. */
+  /** Names the control in logs and analytics. Without it, or blank, a tap records nothing. */
   trackingName?: string;
   logger?: LoggerProtocol;
   analytics?: AnalyticsProvider;
@@ -13,7 +13,7 @@ export const withTracking = <A extends unknown[]>(
   onPress: (...args: A) => void,
   { trackingName, logger, analytics }: TrackingProps,
 ): ((...args: A) => void) => {
-  if (!trackingName) return onPress;
+  if (!trackingName?.trim()) return onPress;
   return (...args: A) => {
     logger?.info('Button tapped', { button: trackingName });
     analytics?.track(createAnalyticsEvent('button_tap', { button: trackingName }));
