@@ -301,7 +301,7 @@ See `SyzygyStrings` for the full list.
 - The paged list asks for the next page once for each page value it is given, and again for a new one, also after a reload. Join pages with Foundation `appendPage`.
 - The form field shows a rule's first message once the value changes, or at once when you set its show-errors flag. An explicit error wins; `""` counts as none.
 
-`SyzygyErrorStateView` shows a `SyzygyError`, and `ConnectivityBanner` follows a Foundation `ConnectivityProvider`. `PagedList` scrolls by itself, so do not put it inside a `ScrollView`.
+`SyzygyErrorStateView` shows a `SyzygyError`, and `ConnectivityBanner` follows a Foundation `ConnectivityProvider`. `PagedList` scrolls by itself, so do not put it inside a `ScrollView`. Pass `refreshing` and `onRefresh` for pull to refresh while there are rows; the empty, loading and error views do not scroll, so there wrap it in `PullToRefresh`.
 
 ### Dates
 

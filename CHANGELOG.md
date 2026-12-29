@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `validationMessages`; `FormField` takes `value`, `rules` and `showErrors`
 - `SyzygyErrorStateView`, `LoadStateView` and `ConnectivityBanner`, driven by Foundation `SyzygyError`, `LoadState` and `ConnectivityProvider`
 - `SyzygyDateFormatter`, `FormattedDateText`, and `formatter` and `dateStyle` on `DatePickerField`
-- `PagedList` over Foundation `LoadState<Page<T>>`
+- `PagedList` over Foundation `LoadState<Page<T>>`, with optional pull to refresh (`refreshing`, `onRefresh`)
 - Optional `trackingName`, `logger` and `analytics` on the buttons and `BackButton`
 - Optional `logger` and `analytics` on `LazyImageView`
 - `formatPhoneNumber(number, dialCode)`

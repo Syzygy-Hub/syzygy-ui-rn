@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from 'react-native';
 import type { LoadState, Page } from 'syzygy-foundation-rn';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
@@ -22,6 +30,10 @@ export interface PagedListProps<T> {
   keyExtractor?: (item: T, index: number) => string;
   /** Default: "Nothing here yet". */
   emptyTitle?: string;
+  /** Whether the pull-to-refresh spinner shows. */
+  refreshing?: boolean;
+  /** Turns on pull to refresh, while there are rows on screen. */
+  onRefresh?: () => void;
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
 }
@@ -36,6 +48,8 @@ export function PagedList<T>({
   row,
   keyExtractor,
   emptyTitle,
+  refreshing = false,
+  onRefresh,
   style,
   theme: themeProp,
 }: PagedListProps<T>): React.JSX.Element {
@@ -104,6 +118,17 @@ export function PagedList<T>({
       onViewableItemsChanged={onViewableItemsChanged}
       viewabilityConfig={VIEWABILITY}
       ListFooterComponent={footer}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={theme.colors.primary}
+            colors={[theme.colors.primary]}
+            progressBackgroundColor={theme.colors.surface}
+          />
+        ) : undefined
+      }
       style={style}
     />
   );

@@ -1,5 +1,12 @@
 import React from 'react';
-import { FlatList, Image, Text, TextInput as RNTextInput, TouchableOpacity } from 'react-native';
+import {
+  FlatList,
+  Image,
+  RefreshControl,
+  Text,
+  TextInput as RNTextInput,
+  TouchableOpacity,
+} from 'react-native';
 import { act } from 'react-test-renderer';
 import {
   appendPage,
@@ -285,8 +292,12 @@ describe('PagedList', () => {
     });
   const loadNext = jest.fn();
   const retry = jest.fn();
-  const list = (state: LoadState<ReturnType<typeof page>>) => (
+  const list = (
+    state: LoadState<ReturnType<typeof page>>,
+    refresh: { refreshing?: boolean; onRefresh?: () => void } = {},
+  ) => (
     <PagedList
+      {...refresh}
       state={state}
       loadNext={loadNext}
       retry={retry}
@@ -353,6 +364,24 @@ describe('PagedList', () => {
     update(tree, list(LoadState.loaded(page(2))));
     see(tree, 2);
     expect(loadNext).not.toHaveBeenCalled();
+  });
+
+  it('pulls to refresh only when asked to, and keeps paging', () => {
+    const first = LoadState.loaded(page(1, 9));
+    const tree = render(list(first));
+    expect(tree.root.findAllByType(RefreshControl)).toHaveLength(0);
+    expect(tree.root.findByType(FlatList).props.refreshControl).toBeUndefined();
+
+    const onRefresh = jest.fn();
+    update(tree, list(first, { onRefresh }));
+    const control = () => tree.root.findByType(FlatList).props.refreshControl.props;
+    expect(control().refreshing).toBe(false);
+    act(() => control().onRefresh());
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+    update(tree, list(first, { onRefresh, refreshing: true }));
+    expect(control().refreshing).toBe(true);
+    see(tree, 2);
+    expect(loadNext).toHaveBeenCalledTimes(1);
   });
 
   it('shows the first load, empty and failed states', () => {
