@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { StyleProp, StyleSheet, Text, useWindowDimensions, View, ViewStyle } from 'react-native';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
 import { useTheme } from '../../utils/platform';
@@ -12,6 +12,8 @@ export interface StepIndicatorProps {
   theme?: SyzygyTheme;
 }
 
+const COLUMN = 64;
+
 export const StepIndicator: React.FC<StepIndicatorProps> = ({
   steps,
   currentStep,
@@ -21,6 +23,8 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
   const wholeWords = useWholeWords();
+  // The columns grow with the text, as far as there is room.
+  const maxWidth = COLUMN * Math.max(1, useWindowDimensions().fontScale);
 
   return (
     <View
@@ -37,7 +41,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
 
         return (
           <React.Fragment key={label}>
-            <View style={styles.stepColumn}>
+            <View style={[styles.stepColumn, { maxWidth }]}>
               <View
                 style={[
                   styles.node,
@@ -107,7 +111,8 @@ const styles = StyleSheet.create({
   },
   stepColumn: {
     alignItems: 'center',
-    width: 64,
+    minWidth: COLUMN,
+    flexShrink: 1,
   },
   node: {
     minWidth: 24,

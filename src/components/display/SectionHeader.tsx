@@ -44,7 +44,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           onPress={onActionPress}
           accessibilityRole="button"
           accessibilityLabel={actionLabel}
-          style={styles.action}
+          style={[styles.action, { marginLeft: theme.spacing.sm }]}
         >
           <Text
             style={[

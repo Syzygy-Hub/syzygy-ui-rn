@@ -42,8 +42,8 @@ export const AppBar: React.FC<AppBarProps> = ({
       <View style={leading ? styles.side : null} onLayout={measure(setLeadingWidth)}>
         {leading}
       </View>
-      {/* The spacers even out the sides, so the title is centred. They give way before it does. */}
-      <View style={[styles.spacer, { width: Math.max(0, trailingWidth - leadingWidth) }]} />
+      {/* The spacers even out the sides, so the title is centred. They only take room left over. */}
+      <View style={[styles.spacer, { maxWidth: Math.max(0, trailingWidth - leadingWidth) }]} />
       <View style={styles.middle}>
         <Text
           {...wholeWords(title)}
@@ -60,7 +60,7 @@ export const AppBar: React.FC<AppBarProps> = ({
           {title}
         </Text>
       </View>
-      <View style={[styles.spacer, { width: Math.max(0, leadingWidth - trailingWidth) }]} />
+      <View style={[styles.spacer, { maxWidth: Math.max(0, leadingWidth - trailingWidth) }]} />
       <View
         style={trailing ? [styles.side, styles.trailing] : null}
         onLayout={measure(setTrailingWidth)}
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   spacer: {
-    flexShrink: 1000,
+    flexGrow: 1000,
   },
   middle: {
     flexGrow: 1,

@@ -78,8 +78,8 @@ describe('AppBar title position', () => {
     const spacers = root
       .findAllByType(View)
       .map(styleOf)
-      .filter((style) => style.flexShrink === 1000);
-    expect(spacers.map((style) => style.width)).toEqual([before, after]);
+      .filter((style) => style.flexGrow === 1000);
+    expect(spacers.map((style) => style.maxWidth)).toEqual([before, after]);
   });
 });
 
