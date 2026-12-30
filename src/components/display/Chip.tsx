@@ -27,6 +27,7 @@ export const Chip: React.FC<ChipProps> = ({ text, onRemove, style, theme: themeP
           paddingVertical: chipPadding,
           borderRadius: theme.radius.full,
           backgroundColor: theme.colors.surfaceSecondary,
+          borderColor: theme.colors.border,
         },
         style,
       ]}
@@ -61,6 +62,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    borderWidth: 1,
   },
   remove: {
     minWidth: MIN_TOUCH,

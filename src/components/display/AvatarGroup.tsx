@@ -52,7 +52,7 @@ export const AvatarGroup: React.FC<AvatarGroupProps> = ({
             styles.overflow,
             {
               marginLeft: OVERLAP,
-              borderColor: theme.colors.background,
+              borderColor: theme.colors.border,
               backgroundColor: theme.colors.surfaceSecondary,
             },
           ]}
@@ -88,6 +88,7 @@ const styles = StyleSheet.create({
   overflow: {
     width: 44,
     height: 44,
+    borderWidth: 1,
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',

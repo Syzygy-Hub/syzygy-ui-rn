@@ -3,6 +3,7 @@ import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
 import { useTheme } from '../../utils/platform';
+import { useWholeWords } from '../../utils/wholeWords';
 
 export interface StepIndicatorProps {
   steps: string[];
@@ -19,6 +20,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
 }) => {
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
+  const wholeWords = useWholeWords();
 
   return (
     <View
@@ -68,6 +70,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                 ) : null}
               </View>
               <Text
+                {...wholeWords(label, 2)}
                 style={[
                   styles.label,
                   {
@@ -76,7 +79,6 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                     color: isPending ? theme.colors.textSecondary : theme.colors.textPrimary,
                   },
                 ]}
-                numberOfLines={2}
               >
                 {label}
               </Text>

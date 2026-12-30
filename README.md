@@ -69,6 +69,8 @@ npm install syzygy-ui-rn@3.5.7 syzygy-foundation-rn
 - **Layout:** KeyboardAvoidingScrollView, PagerView (swipeable paged content; `onPageChange` reports the current page index for local state or navigator wiring), AdaptiveStack (row above `breakpoint` width, column below), FlowLayout (wrapping row with consistent inter-item spacing), StickyHeader (via core `ScrollView`'s `stickyHeaderIndices`), SafeAreaWrapper (core-only best-effort safe-area inset wrapper — real `SafeAreaView` on iOS, `StatusBar.currentHeight` top-inset fallback on Android; no bottom-gesture-bar insets or precise cutout handling on Android — use `react-native-safe-area-context` if you need that), LabeledDivider (DividerLine segments flanking a centered/leading/trailing label)
 - **Transitions:** `slideTransition`, `crossFadeTransition`, `slideVerticalTransition`, `modalPresentationTransition`, `scaleTransition`, `fadeThroughTransition` — `Animated`-driven style helpers
 
+At very large text sizes, the titles of AppBar and SectionHeader and the labels of StepIndicator shrink rather than break inside a word. Languages written without spaces wrap as usual.
+
 ### Design tokens
 
 All tokens live under `src/tokens/` and are consumed as plain objects — e.g. `spacing.md`, `getColors(scheme).primary`, `elevation.md`.

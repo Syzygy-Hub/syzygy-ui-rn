@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `sanitizePhoneNumber`, and so `PhoneInput`, reads any Unicode decimal digit and reports it as ASCII, and keeps a full-width plus or a `+` behind `(` as `+`
 
 ### Fixed
+- At very large text sizes, the titles of `AppBar` and `SectionHeader` and the labels of `StepIndicator` shrink instead of breaking inside a word
+- The title of `AppBar` is centred when its two sides differ in width, as far as there is room
+- `Chip` and the "+N" of `AvatarGroup` have a border, so they stand out from a light background
 - `SecureInput` always turns off autocorrect, spell check and automatic capitals, also while its text is shown
 
 ---
