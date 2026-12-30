@@ -44,11 +44,13 @@ import {
   PhoneInput,
   PrimaryButton,
   SecondaryButton,
+  SecureInput,
   SyzygyDateFormatter,
   SyzygyErrorStateView,
   SyzygyThemeProvider,
   validationMessages,
 } from '../index';
+import * as Library from '../index';
 import { imageHost, isLoadableImageUri } from '../utils/imageAddress';
 
 import { render, texts, update } from './helpers';
@@ -148,6 +150,24 @@ describe('phone numbers', () => {
     act(() => input().props.onBlur());
     expect(input().props.value).toBe('98765 43210');
   });
+});
+
+it('does not export internal helpers', () => {
+  expect(Object.keys(Library)).not.toEqual(expect.arrayContaining(['addedStrings']));
+  expect(Object.keys(Library)).not.toEqual(expect.arrayContaining(['ErrorStateLayout']));
+  expect(Object.keys(Library)).toContain('ErrorStateView');
+});
+
+it('a secure input never suggests or corrects, also while its text is shown', () => {
+  const asked = { autoCorrect: true, spellCheck: true, autoCapitalize: 'words' } as const;
+  const tree = render(
+    <SecureInput label="Password" value="x" onChangeText={() => {}} {...asked} />,
+  );
+  const input = () => tree.root.findByType(RNTextInput).props;
+  const off = { autoCorrect: false, spellCheck: false, autoCapitalize: 'none' };
+  expect(input()).toMatchObject({ ...off, secureTextEntry: true });
+  press(tree);
+  expect(input()).toMatchObject({ ...off, secureTextEntry: false });
 });
 
 describe('error view', () => {

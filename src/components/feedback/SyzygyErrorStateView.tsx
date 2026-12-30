@@ -3,9 +3,9 @@ import { StyleProp, ViewStyle } from 'react-native';
 import { isRetryable, SyzygyError } from 'syzygy-foundation-rn';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
-import { addedStrings } from '../../theme/SyzygyStrings';
+import { addedStrings } from '../../theme/addedStrings';
 
-import { ErrorStateLayout } from './ErrorStateView';
+import { ErrorStateLayout } from './ErrorStateLayout';
 
 export interface SyzygyErrorStateViewProps {
   error: SyzygyError;

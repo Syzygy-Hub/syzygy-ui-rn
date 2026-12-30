@@ -11,7 +11,7 @@ import {
 import type { LoadState, Page } from 'syzygy-foundation-rn';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
-import { addedStrings } from '../../theme/SyzygyStrings';
+import { addedStrings } from '../../theme/addedStrings';
 import { useTheme } from '../../utils/platform';
 import { SecondaryButton } from '../buttons/SecondaryButton';
 import { EmptyStateView } from '../feedback/EmptyStateView';

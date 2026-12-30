@@ -3,7 +3,7 @@ import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { isRetryable, LoadState } from 'syzygy-foundation-rn';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
-import { addedStrings } from '../../theme/SyzygyStrings';
+import { addedStrings } from '../../theme/addedStrings';
 import { SecondaryButton } from '../buttons/SecondaryButton';
 
 import { EmptyStateView } from './EmptyStateView';

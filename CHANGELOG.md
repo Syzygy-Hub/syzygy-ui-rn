@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `PhoneInput` groups the number by the chosen country while it is not focused
 - `sanitizePhoneNumber`, and so `PhoneInput`, reads any Unicode decimal digit and reports it as ASCII, and keeps a full-width plus or a `+` behind `(` as `+`
 
+### Fixed
+- `SecureInput` always turns off autocorrect, spell check and automatic capitals, also while its text is shown
+
 ---
 
 ## [3.5.0] - 2026-12-25

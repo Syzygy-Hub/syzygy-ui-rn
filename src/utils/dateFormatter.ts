@@ -1,6 +1,7 @@
 import type { DateFormatting, SyzygyDateStyle, SyzygyTimestamp } from 'syzygy-foundation-rn';
 
-import { addedStrings, SyzygyStrings } from '../theme/SyzygyStrings';
+import { addedStrings } from '../theme/addedStrings';
+import type { SyzygyStrings } from '../theme/SyzygyStrings';
 
 export interface SyzygyDateFormatterOptions {
   /** BCP 47 tag. Default: the device's. */
