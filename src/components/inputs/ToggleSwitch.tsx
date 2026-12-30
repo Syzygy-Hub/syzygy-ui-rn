@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleProp, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
+import { Platform, StyleProp, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
 
 import { SyzygyTheme } from '../../theme';
 import { MIN_TOUCH, useTheme } from '../../utils/platform';
@@ -22,6 +22,8 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
   theme: themeProp,
 }) => {
   const theme = useTheme(themeProp);
+  // Android would use its own accent colour; the iOS thumb is always white.
+  const androidThumb = value ? theme.colors.onPrimary : theme.colors.textSecondary;
 
   return (
     <View style={[styles.container, { paddingVertical: theme.spacing.xs }, style]}>
@@ -37,6 +39,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
         value={value}
         onValueChange={onValueChange}
         trackColor={{ false: theme.colors.disabled, true: theme.colors.primary }}
+        thumbColor={Platform.OS === 'android' ? androidThumb : undefined}
         accessibilityLabel={accessibilityLabel ?? label}
       />
     </View>

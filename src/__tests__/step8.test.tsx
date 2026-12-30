@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, Text, View } from 'react-native';
+import { Dimensions, Platform, ScrollView, Switch, Text, View } from 'react-native';
 import { act, ReactTestInstance } from 'react-test-renderer';
 
 import {
@@ -11,6 +11,8 @@ import {
   highContrastTheme,
   SectionHeader,
   StepIndicator,
+  StickyHeader,
+  ToggleSwitch,
 } from '../index';
 
 import { render, styleOf } from './helpers';
@@ -99,4 +101,22 @@ it.each([
   );
   const badge = group.root.findAllByType(View).filter((node) => styleOf(node).width === 44);
   expect(badge.map(styleOf)).toContainEqual(expect.objectContaining(outline));
+});
+
+it.each([
+  ['android', true, defaultTheme.colors.onPrimary],
+  ['android', false, defaultTheme.colors.textSecondary],
+  ['ios', true, undefined],
+] as const)('colours the switch thumb on %s (on: %s)', (os, value, colour) => {
+  const replaced = jest.replaceProperty(Platform, 'OS', os);
+  const { root } = render(
+    <ToggleSwitch label="Wi-Fi" value={value} onValueChange={() => {}} theme={defaultTheme} />,
+  );
+  expect(root.findByType(Switch).props.thumbColor).toBe(colour);
+  replaced.restore();
+});
+
+it('lets StickyHeader scroll inside another scrolling view', () => {
+  const { root } = render(<StickyHeader header={<Text>Top</Text>}>{null}</StickyHeader>);
+  expect(root.findByType(ScrollView).props.nestedScrollEnabled).toBe(true);
 });
