@@ -37,6 +37,7 @@ Full ecosystem architecture: [ecosystem-fragment.md](https://github.com/Syzygy-H
 - React Native 0.70+
 - React 18+
 - TypeScript 5+
+- Node.js 22.13+
 
 ## Installation
 
