@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [3.5.7] - 2026-12-29
+## [3.5.7] - 2026-12-31
 
 ### Added
 - `validationMessages`; `FormField` takes `value`, `rules` and `showErrors`
@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Minimum Node.js is 22.13.
-- `syzygy-foundation-rn` ^3.5.0 is a dependency again
+- `syzygy-foundation-rn` ^3.5.7 is a dependency again
 - `LazyImageView` loads only `http` and `https` addresses; other kinds (`file:`, `data:`, resource names) no longer load and show the fallback. A load that takes more than 15 seconds shows the fallback too
 - `PhoneInput` groups the number by the chosen country while it is not focused
 - `sanitizePhoneNumber`, and so `PhoneInput`, reads any Unicode decimal digit and reports it as ASCII, and keeps a full-width plus or a `+` behind `(` as `+`
