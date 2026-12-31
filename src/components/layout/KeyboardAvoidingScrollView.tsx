@@ -20,7 +20,6 @@ export const KeyboardAvoidingScrollView: React.FC<KeyboardAvoidingScrollViewProp
   children,
   style,
   // theme prop accepted but layout component does not consume it
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   theme: _theme,
 }) => {
   return (

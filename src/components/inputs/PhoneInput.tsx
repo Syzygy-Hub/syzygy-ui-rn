@@ -11,6 +11,7 @@ import {
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
 import { sanitizePhoneNumber } from '../../utils/inputParsers';
+import { formatPhoneNumber } from '../../utils/phoneFormat';
 import { MIN_TOUCH, useTheme } from '../../utils/platform';
 import { OptionSheet } from '../overlay/OptionSheet';
 
@@ -72,6 +73,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [picked, setPicked] = useState<string | undefined>(undefined);
   const code = selectedCountryCode ?? picked;
   const country = countries.find((c) => c.code === code) ?? countries[0];
@@ -111,7 +113,10 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
         </TouchableOpacity>
         <View style={[styles.divider, { backgroundColor: theme.colors.border }]} />
         <RNTextInput
-          value={raw}
+          // Grouped only while not focused: rewriting text during typing drops keys.
+          value={focused ? raw : formatPhoneNumber(raw, country.dialCode)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           onChangeText={(text) => emit(sanitizePhoneNumber(text), country)}
           keyboardType="phone-pad"
           textContentType="telephoneNumber"

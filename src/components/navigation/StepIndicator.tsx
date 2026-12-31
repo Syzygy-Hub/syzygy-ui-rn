@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { StyleProp, StyleSheet, Text, useWindowDimensions, View, ViewStyle } from 'react-native';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
 import { useTheme } from '../../utils/platform';
+import { useWholeWords } from '../../utils/wholeWords';
 
 export interface StepIndicatorProps {
   steps: string[];
@@ -10,6 +11,8 @@ export interface StepIndicatorProps {
   style?: StyleProp<ViewStyle>;
   theme?: SyzygyTheme;
 }
+
+const COLUMN = 64;
 
 export const StepIndicator: React.FC<StepIndicatorProps> = ({
   steps,
@@ -19,6 +22,9 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
 }) => {
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
+  const wholeWords = useWholeWords();
+  // The columns grow with the text, as far as there is room.
+  const maxWidth = COLUMN * Math.max(1, useWindowDimensions().fontScale);
 
   return (
     <View
@@ -35,7 +41,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
 
         return (
           <React.Fragment key={label}>
-            <View style={styles.stepColumn}>
+            <View style={[styles.stepColumn, { maxWidth }]}>
               <View
                 style={[
                   styles.node,
@@ -68,6 +74,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                 ) : null}
               </View>
               <Text
+                {...wholeWords(label, 2)}
                 style={[
                   styles.label,
                   {
@@ -76,7 +83,6 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                     color: isPending ? theme.colors.textSecondary : theme.colors.textPrimary,
                   },
                 ]}
-                numberOfLines={2}
               >
                 {label}
               </Text>
@@ -105,7 +111,8 @@ const styles = StyleSheet.create({
   },
   stepColumn: {
     alignItems: 'center',
-    width: 64,
+    minWidth: COLUMN,
+    flexShrink: 1,
   },
   node: {
     minWidth: 24,

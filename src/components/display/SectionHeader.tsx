@@ -3,6 +3,7 @@ import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from '
 
 import { SyzygyTheme } from '../../theme';
 import { MIN_TOUCH, useTheme } from '../../utils/platform';
+import { useWholeWords } from '../../utils/wholeWords';
 
 export interface SectionHeaderProps {
   title: string;
@@ -20,10 +21,12 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   theme: themeProp,
 }) => {
   const theme = useTheme(themeProp);
+  const wholeWords = useWholeWords();
 
   return (
     <View style={[styles.container, { paddingHorizontal: theme.spacing.md }, style]}>
       <Text
+        {...wholeWords(title)}
         accessibilityRole="header"
         style={[
           styles.title,
@@ -41,7 +44,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           onPress={onActionPress}
           accessibilityRole="button"
           accessibilityLabel={actionLabel}
-          style={styles.action}
+          style={[styles.action, { marginLeft: theme.spacing.sm }]}
         >
           <Text
             style={[

@@ -21,6 +21,7 @@ export interface SecureInputProps extends Omit<RNTextInputProps, 'style' | 'secu
   theme?: SyzygyTheme;
 }
 
+/** Autocorrect, spell check and automatic capitals are always off, also while the text is shown. */
 export const SecureInput: React.FC<SecureInputProps> = ({
   label,
   error,
@@ -72,6 +73,10 @@ export const SecureInput: React.FC<SecureInputProps> = ({
             },
           ]}
           {...rest}
+          // After `rest`, so that a secret never reaches suggestions, also while it is shown.
+          autoCorrect={false}
+          spellCheck={false}
+          autoCapitalize="none"
         />
         <TouchableOpacity
           onPress={() => setVisible((v) => !v)}

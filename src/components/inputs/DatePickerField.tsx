@@ -1,7 +1,14 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
+import {
+  createSyzygyTimestamp,
+  DateFormatting,
+  SyzygyDateStyle,
+  SyzygyTimestamp,
+} from 'syzygy-foundation-rn';
 
 import { SyzygyTheme, useSyzygyStrings } from '../../theme';
+import { SyzygyDateFormatter } from '../../utils/dateFormatter';
 import { MIN_TOUCH, useTheme } from '../../utils/platform';
 
 export interface DatePickerFieldProps {
@@ -13,6 +20,10 @@ export interface DatePickerFieldProps {
   isOpen?: boolean;
   onPress?: () => void;
   formatDate?: (date: Date) => string;
+  /** Shows the date through this formatter. `formatDate` wins over it. */
+  formatter?: DateFormatting;
+  /** The style used with `formatter`, or with `SyzygyDateFormatter` when none is given. */
+  dateStyle?: SyzygyDateStyle;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   theme?: SyzygyTheme;
@@ -23,13 +34,24 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
   date,
   isOpen = false,
   onPress,
-  formatDate = (d) => d.toLocaleDateString(),
+  formatDate: formatDateProp,
+  formatter,
+  dateStyle,
   style,
   accessibilityLabel,
   theme: themeProp,
 }) => {
   const theme = useTheme(themeProp);
   const strings = useSyzygyStrings();
+  const formatDate = (d: Date): string => {
+    if (formatDateProp) return formatDateProp(d);
+    if (!formatter && !dateStyle) return d.toLocaleDateString();
+    return (formatter ?? new SyzygyDateFormatter({ strings })).format(
+      createSyzygyTimestamp(d.getTime()),
+      dateStyle ?? 'medium',
+      SyzygyTimestamp.now(),
+    );
+  };
 
   return (
     <View style={style}>

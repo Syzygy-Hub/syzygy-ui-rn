@@ -15,7 +15,6 @@ export const AdaptiveStack: React.FC<AdaptiveStackProps> = ({
   children,
   style,
   // theme prop accepted but layout component does not consume it
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   theme: _theme,
 }) => {
   const [width, setWidth] = useState<number | null>(null);

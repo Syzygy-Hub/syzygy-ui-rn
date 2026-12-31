@@ -20,7 +20,8 @@ export const StickyHeader: React.FC<StickyHeaderProps> = ({
   const theme = useTheme(themeProp);
 
   return (
-    <ScrollView style={[styles.flex, style]} stickyHeaderIndices={[0]}>
+    // Android scrolls inside another scrolling view only with `nestedScrollEnabled`.
+    <ScrollView style={[styles.flex, style]} stickyHeaderIndices={[0]} nestedScrollEnabled>
       {/* Opaque, so content does not show through the stuck header. */}
       <View style={{ backgroundColor: theme.colors.background }}>{header}</View>
       {children}

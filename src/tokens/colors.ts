@@ -10,7 +10,6 @@ export type ColorPalette = {
 /** Returns `hex` (`#RRGGBB`) as an `rgba()` string with the given opacity. */
 export const withAlpha = (hex: string, alpha: number): string => {
   const value = parseInt(hex.slice(1, 7), 16);
-  // eslint-disable-next-line no-bitwise
   return `rgba(${(value >> 16) & 255},${(value >> 8) & 255},${value & 255},${alpha})`;
 };
 

@@ -1,3 +1,5 @@
+import { startsWithPlus, toAsciiDigits } from './digits';
+
 export interface CurrencyParseOptions {
   /** BCP 47 tag or `ll_CC`. Decides the decimal separator. Default `en-US`. */
   locale?: string;
@@ -69,10 +71,10 @@ export const parseCurrencyInput = (
   return { text: sign + text, value };
 };
 
-/** Keeps digits and one leading "+", up to 15 digits. */
+/** Keeps digits, written as ASCII, and one leading "+", up to 15 digits. */
 export const sanitizePhoneNumber = (input: string): string => {
-  const plus = input.trim().startsWith('+') ? '+' : '';
-  return plus + input.replace(/\D/g, '').slice(0, 15);
+  const plus = startsWithPlus(input) ? '+' : '';
+  return plus + toAsciiDigits(input).replace(/\D/g, '').slice(0, 15);
 };
 
 /** Keeps the first `length` digits. */

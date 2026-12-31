@@ -1,3 +1,5 @@
+import { addedStrings } from './addedStrings';
+
 /** Every built-in English string. Override any of them with `<SyzygyThemeProvider strings={...}>`. */
 export interface SyzygyStrings {
   confirm: string;
@@ -43,6 +45,17 @@ export interface SyzygyStrings {
   stepOf: (step: number, count: number) => string;
   trendUp: string;
   trendDown: string;
+  // Added in 3.5.7. Optional, so that a complete `SyzygyStrings` written for 3.5.0 still compiles.
+  somethingWentWrong?: string;
+  emptyTitle?: string;
+  emptyBody?: string;
+  justNow?: string;
+  minutesAgo?: (minutes: number) => string;
+  hoursAgo?: (hours: number) => string;
+  daysAgo?: (days: number) => string;
+  inMinutes?: (minutes: number) => string;
+  inHours?: (hours: number) => string;
+  inDays?: (days: number) => string;
 }
 
 export const defaultStrings: SyzygyStrings = {
@@ -89,4 +102,5 @@ export const defaultStrings: SyzygyStrings = {
   stepOf: (step, count) => `Step ${step} of ${count}`,
   trendUp: 'Up',
   trendDown: 'Down',
+  ...addedStrings,
 };
